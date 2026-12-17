@@ -1,0 +1,47 @@
+dataset: 8_blobs
+arm: guideline
+seed: 666
+random_state: 97392
+max_weight: 6
+spin_sym: false
+sigmas:
+- 0.6
+- 1.3
+init_scale: 0.0001
+param_noise: 0.0001
+n_iters: 10000
+steps_cap: 10000
+convergence_interval: 500
+learning_rate: 0.001
+S:
+- 5000
+- 5000
+R:
+- 37
+- 15
+C:
+- 36.09044093789419
+- 14.993015367905015
+sample_chunk:
+- null
+- null
+observable_chunk:
+- null
+- null
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+steps_run: 3653
+converged: true
+seconds: 35

@@ -1,0 +1,5 @@
+# MNIST-joint-seed1-long-cos-eq-fewer-lrlinear
+
+Batch 2 convergence check: batch2.py's joint arm on MNIST (S [50000, 50000, 50000], R [320, 320, 320], C [116.5, 152.2, 2459.5], precision: the paper's recipe, batch2.RECIPE, as every arm here; Batch 2 ran s-only and r-only in fp32), seed 1, trained for 188 steps (exactly format-only's cumulative S R over the published steps (fewer steps)) with the stopping rule off, learning rate cosine decay to zero from 0.016 (linear rule), checkpoints every 250 steps. Question: does the arm's test MMD still change after the Batch 2 stopping point, and how does it compare with the other arms at equal steps and at equal S R. Outcome: checkpoint_test_mmd.csv and test_mmd.csv (gpu_recipe.test_mmd at multiples of 500 steps and the final parameters); final logged loss 0.001373, 896 s.
+
+Load: `np.load('run.npz')['final_params']` or checkpoints/step<t>.npy, the parameters of IQPopt's `IqpSimulator(n, local_gates(n, 2), spin_sym=False)`.

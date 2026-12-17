@@ -1,0 +1,20 @@
+C: 1331.1434083209601
+N: 2000
+R: 1000
+S: 1000
+arm: theirs
+eval_every: 100
+lr: 0.001
+max_weight: 6
+n: 14
+precision:
+  cosines: fp32
+  gemm_inputs: fp32
+  phase_gradient: fp32
+  phases: fp32
+  ratios: fp32
+  statistics: fp32
+seconds: 59
+seed: 4
+sigma: 1.0e-06
+steps: 10000

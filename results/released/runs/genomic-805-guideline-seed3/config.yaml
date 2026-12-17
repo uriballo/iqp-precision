@@ -1,0 +1,54 @@
+dataset: genomic-805
+arm: guideline
+seed: 3
+random_state: 71530
+max_weight: 2
+spin_sym: false
+sigmas:
+- 10.0187221
+- 7.70050841
+- 4.26859077
+init_scale: 0.001
+param_noise: 0.0
+n_iters: 1000
+steps_cap: 1000
+convergence_interval: 1000
+learning_rate: 0.001
+S:
+- 3338
+- 3338
+- 3338
+R:
+- 209
+- 719
+- 3335
+C:
+- 208.37399362096545
+- 718.1110415813644
+- 3334.3971852021955
+sample_chunk:
+- 2048
+- 2048
+- 2048
+observable_chunk:
+- null
+- null
+- 2048
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+steps_run: 1000
+converged: false
+seconds: 1113
+library: iqp-cond, guideline-s-n-r-c branch

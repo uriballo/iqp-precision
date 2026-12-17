@@ -1,0 +1,18 @@
+# Joint arm at equal compute with fewer steps (2026-12-06): genomic-805 and MNIST, arm joint (S = N,
+# R = ceil(C_joint) at every bandwidth, batch2.RECIPE), seeds 666, 1, 2, 3, cosine decay over the run, exactly
+# format-only's cumulative S R over the published steps (EQUAL=1 FEWER=1): genomic-805 411 steps, MNIST 188.
+# Compared paired by seed with format-only -long-cos (S = R = 1000, same decay, published steps). Results in
+# results/released/runs/<dataset>-joint-seed<s>-long-cos-eq-fewer/; numbers from analysis/released_models.py equal_compute().
+# Library: the guideline-s-n-r-c tree used by the other joint runs. One GPU per run.
+#
+# Each row is one run, from the repository root:
+#   PYTHONPATH=$LIB:. COSINE=1 EQUAL=1 FEWER=1 BLOCK_ELEMENTS=1073741824 XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.published_recipes.batch2_long {dataset} {arm} {seed}
+dataset, arm, seed
+genomic-805, joint, 666
+genomic-805, joint, 1
+genomic-805, joint, 2
+genomic-805, joint, 3
+MNIST, joint, 666
+MNIST, joint, 1
+MNIST, joint, 2
+MNIST, joint, 3

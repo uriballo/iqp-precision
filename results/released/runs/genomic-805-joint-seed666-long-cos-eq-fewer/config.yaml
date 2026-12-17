@@ -1,0 +1,46 @@
+dataset: genomic-805
+arm: joint
+seed: 666
+random_state: 75650
+max_weight: 2
+spin_sym: false
+sigmas:
+- 10.0187221
+- 7.70050841
+- 4.26859077
+init_scale: 0.001
+param_noise: 0.0
+steps: 411
+stopping_rule: false
+checkpoints: every 250 steps
+learning_rate: 0.001
+schedule: cosine decay to zero
+S:
+- 3338
+- 3338
+- 3338
+R:
+- 729
+- 729
+- 729
+C:
+- 208.37399362096545
+- 718.1110415813644
+- 3334.3971852021955
+S_R_per_step: 7300206
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+precision_note: batch2.RECIPE for every arm (Batch 2 ran s-only and r-only in fp32)
+seconds: 296

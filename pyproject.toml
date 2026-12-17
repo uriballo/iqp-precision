@@ -1,0 +1,22 @@
+[project]
+name = "iqp-precision"
+version = "0.1.0"
+description = "Scripts, run configurations and derived data for the paper How much precision does classical IQP training need?"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "iqp-cond",
+    "jax==0.11.2",
+    "matplotlib>=3.9",
+    "optax>=0.2.8",
+    "networkx>=3.3",
+    "pyyaml>=6.0",
+    "scipy>=1.13",
+]
+
+# The library release the paper cites.
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+iqp-cond = { git = "https://github.com/uriballo/iqp-cond", rev = "a27cf06" }

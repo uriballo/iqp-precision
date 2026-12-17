@@ -1,0 +1,55 @@
+# efficiency_equal_compute (2026-12-02): R = C with a cosine decay to zero at equal compute, on five 16-qubit benchmark settings.
+# Arms per setting: C (R = ceil(C)) for 64 000 steps; Ck4 (R = ceil(4C)) for 16 000 steps, the same S R over the run;
+# Rf1000 (R = 1000, the published count) for 16 000 steps as a reference at its own cost. S = N = 5000, Adam at 1e-3
+# with a cosine decay to zero over each run's own steps (COSINE=1), fp32, seeds 0-2, readouts every 1000 steps
+# (exact MMD^2 to the truth and TVD in columns 4-5). Question: with the decay, does R = C match or beat R = 4C and
+# R = 1000 at equal compute, beyond the released Ising model?
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. COSINE=1 STEPS={steps} python -m experiments.precision_study.bench {problem} {nq} {student} {kernel} {mode} {seed}
+problem, nq, student, kernel, mode, seed, steps
+ising, 16, square, 4, C, 0, 64000
+ising, 16, square, 4, Ck4, 0, 16000
+ising, 16, square, 4, Rf1000, 0, 16000
+ising, 16, square, 4, C, 1, 64000
+ising, 16, square, 4, Ck4, 1, 16000
+ising, 16, square, 4, Rf1000, 1, 16000
+ising, 16, square, 4, C, 2, 64000
+ising, 16, square, 4, Ck4, 2, 16000
+ising, 16, square, 4, Rf1000, 2, 16000
+ising, 16, w2, 4, C, 0, 64000
+ising, 16, w2, 4, Ck4, 0, 16000
+ising, 16, w2, 4, Rf1000, 0, 16000
+ising, 16, w2, 4, C, 1, 64000
+ising, 16, w2, 4, Ck4, 1, 16000
+ising, 16, w2, 4, Rf1000, 1, 16000
+ising, 16, w2, 4, C, 2, 64000
+ising, 16, w2, 4, Ck4, 2, 16000
+ising, 16, w2, 4, Rf1000, 2, 16000
+mnist, 16, w2, 4, C, 0, 64000
+mnist, 16, w2, 4, Ck4, 0, 16000
+mnist, 16, w2, 4, Rf1000, 0, 16000
+mnist, 16, w2, 4, C, 1, 64000
+mnist, 16, w2, 4, Ck4, 1, 16000
+mnist, 16, w2, 4, Rf1000, 1, 16000
+mnist, 16, w2, 4, C, 2, 64000
+mnist, 16, w2, 4, Ck4, 2, 16000
+mnist, 16, w2, 4, Rf1000, 2, 16000
+teacher, 16, w2, 4, C, 0, 64000
+teacher, 16, w2, 4, Ck4, 0, 16000
+teacher, 16, w2, 4, Rf1000, 0, 16000
+teacher, 16, w2, 4, C, 1, 64000
+teacher, 16, w2, 4, Ck4, 1, 16000
+teacher, 16, w2, 4, Rf1000, 1, 16000
+teacher, 16, w2, 4, C, 2, 64000
+teacher, 16, w2, 4, Ck4, 2, 16000
+teacher, 16, w2, 4, Rf1000, 2, 16000
+bas, 16, heavyhex, conv, C, 0, 64000
+bas, 16, heavyhex, conv, Ck4, 0, 16000
+bas, 16, heavyhex, conv, Rf1000, 0, 16000
+bas, 16, heavyhex, conv, C, 1, 64000
+bas, 16, heavyhex, conv, Ck4, 1, 16000
+bas, 16, heavyhex, conv, Rf1000, 1, 16000
+bas, 16, heavyhex, conv, C, 2, 64000
+bas, 16, heavyhex, conv, Ck4, 2, 16000
+bas, 16, heavyhex, conv, Rf1000, 2, 16000

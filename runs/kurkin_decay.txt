@@ -1,0 +1,35 @@
+# Kurkin et al. with a cosine decay to zero (COSINE=1): their settings (theirs, S = R = 1000, fp32) and the guideline in mixed precision (recipe), n = 12, 14, 16, seeds 1-5, 10 000 steps.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. COSINE=1 XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.precision_study.kurkin {n} {arm} {seed}
+n, arm, seed
+12, theirs, 1
+12, theirs, 2
+12, theirs, 3
+12, theirs, 4
+12, theirs, 5
+12, recipe, 1
+12, recipe, 2
+12, recipe, 3
+12, recipe, 4
+12, recipe, 5
+14, theirs, 1
+14, theirs, 2
+14, theirs, 3
+14, theirs, 4
+14, theirs, 5
+14, recipe, 1
+14, recipe, 2
+14, recipe, 3
+14, recipe, 4
+14, recipe, 5
+16, theirs, 1
+16, theirs, 2
+16, theirs, 3
+16, theirs, 4
+16, theirs, 5
+16, recipe, 1
+16, recipe, 2
+16, recipe, 3
+16, recipe, 4
+16, recipe, 5

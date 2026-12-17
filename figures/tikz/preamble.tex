@@ -1,0 +1,14 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{amsmath,lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
+\definecolor{ink}{HTML}{3D4852}\definecolor{cData}{HTML}{555555}\definecolor{cSam}{HTML}{0072B2}
+\definecolor{cMask}{HTML}{009E73}\definecolor{cBits}{HTML}{D55E00}
+\tikzset{every node/.style={font=\fontsize{9}{10.5}\selectfont,text=ink},
+  title/.style={font=\fontsize{9.5}{11}\selectfont\bfseries},
+  small/.style={font=\fontsize{8}{9.5}\selectfont,align=center},
+  why/.style={font=\fontsize{8}{9.5}\selectfont\itshape,align=center},
+  link/.style={-{Latex[length=2mm]},line width=.9pt},
+  box/.style={draw,line width=.7pt,rounded corners=3pt,align=center,inner sep=5pt},
+  rule/.style={font=\fontsize{9.5}{10.5}\selectfont\bfseries,rounded corners=6pt,inner xsep=6pt,inner ysep=2.5pt,text=white}}

@@ -1,0 +1,8 @@
+ising, 16, w2, rmix3, Pgemm_inputs.nvfp4, 0, 5000, 200
+ising, 16, w2, rmix3, Pstatistics.fp16, 0, 5000, 200
+ising, 16, w2, rmix3, Pstored.fp16, 0, 5000, 200
+ising, 16, w2, rmix3, Pphases.fp4_e2m1, 0, 5000, 200
+ising, 16, w2, rmix3, Pcosines.fp6_e2m3, 0, 5000, 200
+ising, 16, w2, rmix3, Pphase_gradient.fp8_e5m2, 0, 5000, 200
+ising, 16, w2, rmix3, Pbase.bf16, 0, 5000, 200
+ising, 16, w2, rmix3, Fbf16, 0, 5000, 200

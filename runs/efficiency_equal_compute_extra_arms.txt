@@ -1,0 +1,37 @@
+# efficiency_equal_compute_extra_arms (2026-12-03): learning curves for the efficiency figure, the arms efficiency_equal_compute did not run.
+# Settings: ising-n16-square-b4, ising-n16-w2-b4, mnist-n16-w2-b4, teacher-n16-w2-b4, bas-n16-heavyhex-conv.
+# Arms here: Ck2 (R = ceil(2C)) over 32 000 steps, the same S R over the run as efficiency_equal_compute's C over 64 000 and Ck4 over
+# 16 000; the analytical kernel (all, 65 535 masks at 16 qubits) over 16 000 steps (mnist's already exist, 2026-11-30).
+# S = N = 5000, Adam at 1e-3 with a cosine decay to zero over each run's own steps (COSINE=1), fp32, seeds 0-2,
+# readouts every 1000 steps; MATCH unset. Reused from efficiency_equal_compute: C@64000, Ck4@16000, Rf1000@16000.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. STEPS={steps} LR={lr} COSINE={cos} python -m experiments.precision_study.bench {problem} {nq} {student} {kernel} {mode} {seed}
+problem, nq, student, kernel, mode, seed, steps, lr, cos
+ising, 16, square, 4, Ck2, 0, 32000, 0.001, 1
+ising, 16, square, 4, Ck2, 1, 32000, 0.001, 1
+ising, 16, square, 4, Ck2, 2, 32000, 0.001, 1
+ising, 16, square, 4, all, 0, 16000, 0.001, 1
+ising, 16, square, 4, all, 1, 16000, 0.001, 1
+ising, 16, square, 4, all, 2, 16000, 0.001, 1
+ising, 16, w2, 4, Ck2, 0, 32000, 0.001, 1
+ising, 16, w2, 4, Ck2, 1, 32000, 0.001, 1
+ising, 16, w2, 4, Ck2, 2, 32000, 0.001, 1
+ising, 16, w2, 4, all, 0, 16000, 0.001, 1
+ising, 16, w2, 4, all, 1, 16000, 0.001, 1
+ising, 16, w2, 4, all, 2, 16000, 0.001, 1
+mnist, 16, w2, 4, Ck2, 0, 32000, 0.001, 1
+mnist, 16, w2, 4, Ck2, 1, 32000, 0.001, 1
+mnist, 16, w2, 4, Ck2, 2, 32000, 0.001, 1
+teacher, 16, w2, 4, Ck2, 0, 32000, 0.001, 1
+teacher, 16, w2, 4, Ck2, 1, 32000, 0.001, 1
+teacher, 16, w2, 4, Ck2, 2, 32000, 0.001, 1
+teacher, 16, w2, 4, all, 0, 16000, 0.001, 1
+teacher, 16, w2, 4, all, 1, 16000, 0.001, 1
+teacher, 16, w2, 4, all, 2, 16000, 0.001, 1
+bas, 16, heavyhex, conv, Ck2, 0, 32000, 0.001, 1
+bas, 16, heavyhex, conv, Ck2, 1, 32000, 0.001, 1
+bas, 16, heavyhex, conv, Ck2, 2, 32000, 0.001, 1
+bas, 16, heavyhex, conv, all, 0, 16000, 0.001, 1
+bas, 16, heavyhex, conv, all, 1, 16000, 0.001, 1
+bas, 16, heavyhex, conv, all, 2, 16000, 0.001, 1

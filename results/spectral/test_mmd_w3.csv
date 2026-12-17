@@ -1,0 +1,22 @@
+# Test MMD^2 at the training kernel's mean weight 3, clock model on a 6x6 lattice (36 qudits, d = 16), 10^4 steps,
+# mean and standard deviation over seeds 0-4; from `python -m experiments.spectral.potts --compare DEGREE`
+# (2026-12-09). Arms: theirs = S = R = 1000 constant step; theirs-cos = same with the step decayed to zero;
+# guideline = S = N = 10^4, R = ceil(C_re) = 1562, decayed; guideline-mixed = the same in mixed precision;
+# theirs-cos-eq = S = R = 3952 decayed (the guideline's S R per step). uniform = the initial (uniform) law.
+degree,arm,mean,sd
+1,theirs,5.1244e-04,1.3e-06
+1,theirs-cos,5.2011e-04,5.9e-07
+1,guideline,5.0506e-04,3.9e-07
+1,guideline-mixed,5.0507e-04,4.2e-07
+1,theirs-cos-eq,5.0461e-04,5.2e-07
+2,theirs,5.5646e-04,1.8e-06
+2,theirs-cos,5.4381e-04,7.1e-07
+2,guideline,5.0577e-04,2.2e-07
+2,guideline-mixed,5.0581e-04,2.0e-07
+2,theirs-cos-eq,5.0511e-04,4.6e-07
+3,theirs,1.3588e-03,2.6e-05
+3,theirs-cos,1.0954e-03,1.0e-04
+3,guideline,5.0663e-04,1.9e-07
+3,guideline-mixed,5.0668e-04,2.4e-07
+3,theirs-cos-eq,5.0617e-04,3.8e-07
+0,uniform,1.37e-03,0

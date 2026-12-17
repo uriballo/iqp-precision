@@ -1,0 +1,35 @@
+C_joint: 102.66750669836446
+R:
+- 32
+- 35
+- 37
+S: 10000
+dataset: dwave
+init_scale: 0.001
+learning_rate: 0.001
+library: 2f77788
+max_weight: 2
+optimizer: Adam
+param_noise: 0.0
+precision:
+  accumulation: hardware
+  arithmetic: native
+  backward_accumulate: fp32
+  cosines: bf16
+  gemm_accumulate: fp32
+  gemm_inputs: bf16
+  phase_gradient: nvfp4
+  phases: bf16
+  ratios: bf16
+  rounding: nearest
+  scaling: amax
+  statistics: fp32
+  variant: split
+schedule: cosine decay to zero
+seed: 1
+sigmas:
+- 7.76208735
+- 6.1514226
+- 3.92810387
+spin_sym: false
+steps: 7212

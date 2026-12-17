@@ -1,0 +1,35 @@
+# Released models at a constant step (2026-12-02): Armengol et al.'s six released IQP models retrained with S = N, R = ceil(C) per bandwidth and
+# the paper's recipe (bf16 products, fp32 accumulation and statistics, NVFP4 backward input), everything else theirs
+# (experiments/published_recipes/batch2.py), constant learning rate. A run stops with a resumable state after HOURS
+# hours and resumes from the state saved every 250 steps. The guideline configurations (S, R and C per bandwidth) are
+# in results/released/guideline_configs/.
+# Library: branch guideline-s-n-r-c with observable_chunk (commit 3df3413).
+# This pre-release library state is not publicly available; v0.11.0 is the reference release.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. HOURS=44 XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.published_recipes.batch2 {dataset} {arm} {seed}
+dataset, arm, seed
+2D_ising, guideline, 666
+2D_ising, guideline, 1
+2D_ising, guideline, 2
+2D_ising, guideline, 3
+8_blobs, guideline, 666
+8_blobs, guideline, 1
+8_blobs, guideline, 2
+8_blobs, guideline, 3
+dwave, guideline, 666
+dwave, guideline, 1
+dwave, guideline, 2
+dwave, guideline, 3
+genomic-805, guideline, 666
+genomic-805, guideline, 1
+genomic-805, guideline, 2
+genomic-805, guideline, 3
+MNIST, guideline, 666
+scale_free, guideline, 666
+MNIST, guideline, 1
+MNIST, guideline, 2
+MNIST, guideline, 3
+scale_free, guideline, 1
+scale_free, guideline, 2
+scale_free, guideline, 3

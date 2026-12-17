@@ -1,0 +1,36 @@
+# Cosine check of released_constant_step on the large models (2026-12-02): D-Wave and genomic-805, arms guideline, s-only and format-only
+# (S and R from batch2.ARMS, all in batch2.RECIPE), seeds 666, 1, 2 and 3, Adam with batch2.LEARNING_RATE decayed to zero by a
+# cosine over exactly released_constant_step's step budget (D-Wave 2500, genomic-805 1000), stopping rule off, checkpoints every 250
+# steps; then gpu_recipe.test_mmd (the GPU evaluation of released_constant_step) at steps 500, 1000, ... and the final parameters
+# (experiments/published_recipes/batch2_long.py with COSINE=1). Evaluations in results/released/runs/<dataset>-<arm>-seed<seed>-long-cos/.
+# A job that finds run.npz finishes the evaluation only. One GPU per run.
+# Library: the same guideline-s-n-r-c tree as released_constant_step (GIT_SHA 3df3413).
+# This pre-release library state is not publicly available; v0.11.0 is the reference release.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. COSINE=1 XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.published_recipes.batch2_long {dataset} {arm} {seed}
+dataset, arm, seed
+dwave, guideline, 666
+dwave, guideline, 1
+dwave, s-only, 666
+dwave, s-only, 1
+dwave, format-only, 666
+dwave, format-only, 1
+genomic-805, guideline, 666
+genomic-805, guideline, 1
+genomic-805, s-only, 666
+genomic-805, s-only, 1
+genomic-805, format-only, 666
+genomic-805, format-only, 1
+dwave, guideline, 2
+dwave, guideline, 3
+dwave, s-only, 2
+dwave, s-only, 3
+dwave, format-only, 2
+dwave, format-only, 3
+genomic-805, guideline, 2
+genomic-805, guideline, 3
+genomic-805, s-only, 2
+genomic-805, s-only, 3
+genomic-805, format-only, 2
+genomic-805, format-only, 3

@@ -1,0 +1,200 @@
+--- a/pennylane2/labs/tcdq/__init__.py
++++ b/pennylane2/labs/tcdq/__init__.py
+@@ -388,6 +388,7 @@
+ )
+ from .qudit_expval_functions import (
+     QuditCircuitConfig,
++    QuditPrecision,
+     build_qudit_expval_func,
+ )
+ from .mmd_loss_pauli import MMDConfig, build_mmd_loss_pauli, median_heuristic
+@@ -404,6 +405,7 @@
+ __all__ = [
+     "CircuitConfig",
+     "QuditCircuitConfig",
++    "QuditPrecision",
+     "MMDConfig",
+     "QuditMMDConfig",
+     "build_expval_func",
+--- a/pennylane2/labs/tcdq/qudit_expval_functions.py
++++ b/pennylane2/labs/tcdq/qudit_expval_functions.py
+@@ -45,6 +45,27 @@
+ _INDEX_DTYPE = jnp.int32
+ 
+ 
++def _identity(x):
++    return x
++
++
++class QuditPrecision(NamedTuple):
++    """Roundings for low-precision estimation, each mapping a float32 array to its rounded values.
++
++    ``gemm_inputs`` rounds both operands of every generator-by-sample product in the forward pass;
++    the products accumulate in float32. ``phases`` rounds the accumulated phase differences and
++    ``cosines`` the real and imaginary parts of their complex exponential. Both are differentiated,
++    so give them a straight-through gradient. ``phase_gradient`` rounds the cotangent of the phase
++    differences, shape ``(n_obs, n_samples)``, before the backward products, which take the
++    unrounded generator factors.
++    """
++
++    gemm_inputs: Callable = _identity
++    phases: Callable = _identity
++    cosines: Callable = _identity
++    phase_gradient: Callable = _identity
++
++
+ @dataclass
+ class QuditCircuitConfig:  # pylint: disable=too-many-instance-attributes
+     r"""A class to store qudit IQP circuit configurations.
+@@ -111,6 +132,8 @@
+         max_memory (float | None): Upper bound, in gigabytes (1 GB = 1024**3 bytes), on the
+             temporary memory used by the phase-difference computation. If ``None`` (default),
+             memory is unbounded.
++        precision (QuditPrecision | None): Roundings for low-precision estimation. If ``None``
++            (default), the estimator runs in float32 as without this option.
+ 
+     **Example**
+ 
+@@ -150,6 +173,8 @@
+     phase_fn: Callable | None = None
+     #: Memory budget in GB for the blocked phase-difference computation, or ``None`` for unbounded.
+     max_memory: float | None = None
++    #: Roundings for low-precision estimation, or ``None`` for float32.
++    precision: QuditPrecision | None = None
+ 
+ 
+ def _dims_to_numpy(dims: int | Sequence[int], n_qudits: int) -> np.ndarray:
+@@ -357,6 +382,7 @@
+     supports: jnp.ndarray,
+     powers: jnp.ndarray,
+     param_indices: jnp.ndarray,
++    matmul: Callable = jnp.matmul,
+ ) -> jnp.ndarray:
+     """Phase-difference contribution of one block of equal-weight gates.
+ 
+@@ -369,6 +395,7 @@
+         supports (jnp.ndarray): Active qudit indices of the block, shape ``(block, omega)``.
+         powers (jnp.ndarray): :math:`Z` powers of the block, shape ``(block, omega)``.
+         param_indices (jnp.ndarray): Parameter index of each gate, shape ``(block,)``.
++        matmul (Callable): The generator-by-sample product.
+ 
+     Returns:
+         jnp.ndarray: Accumulated phase differences, shape ``(n_obs, n_samples)``.
+@@ -394,13 +421,34 @@
+             B_sigma = B_sigma * state_factors[sigma[k]][:, k, :]
+             C_sigma = C_sigma * obs_factors[sigma[k]][:, k, :]
+         if accumulated is None:  # sigma == (0, ..., 0): B_sigma is the unshifted phi_g(z)
+-            accumulated = (theta @ B_sigma)[jnp.newaxis, :]
+-        accumulated = accumulated - (C_sigma.T * theta) @ B_sigma
++            accumulated = matmul(theta, B_sigma)[jnp.newaxis, :]
++        accumulated = accumulated - matmul(C_sigma.T * theta, B_sigma)
+ 
+     return accumulated
+ 
+ 
+-@partial(jax.jit, static_argnames=("block_size",))
++def _rounded_block_contribution(precision: QuditPrecision) -> Callable:
++    """:func:`_group_block_contribution` with ``precision``'s product inputs and phase gradient."""
++
++    def matmul(a, b):
++        a, b = precision.gemm_inputs(a), precision.gemm_inputs(b)
++        return jnp.matmul(a, b, precision=jax.lax.Precision.HIGHEST)
++
++    @jax.custom_vjp
++    def block(*args):
++        return _group_block_contribution(*args, matmul=matmul)
++
++    def forward(*args):
++        return block(*args), args
++
++    def backward(args, cotangent):
++        return jax.vjp(_group_block_contribution, *args)[1](precision.phase_gradient(cotangent))
++
++    block.defvjp(forward, backward)
++    return block
++
++
++@partial(jax.jit, static_argnames=("block_size", "precision"))
+ def _group_phase_diffs(  # pylint: disable=too-many-arguments
+     theta_ext: jnp.ndarray,
+     samples_t: jnp.ndarray,
+@@ -408,6 +456,7 @@
+     dims_f: jnp.ndarray,
+     group: SparseGateGroup,
+     block_size: int,
++    precision: QuditPrecision | None = None,
+ ) -> jnp.ndarray:
+     """Phase differences of one weight group, processed in memory-bounded blocks."""
+     n_gates, omega = group.supports.shape
+@@ -415,8 +464,11 @@
+     powers = jnp.asarray(group.powers, dtype=_INDEX_DTYPE)
+     param_indices = jnp.asarray(group.param_indices, dtype=_INDEX_DTYPE)
+ 
++    contribution = (
++        _group_block_contribution if precision is None else _rounded_block_contribution(precision)
++    )
+     block_fn = jax.checkpoint(
+-        lambda s, p, i: _group_block_contribution(theta_ext, samples_t, l_t, dims_f, s, p, i)
++        lambda s, p, i: contribution(theta_ext, samples_t, l_t, dims_f, s, p, i)
+     )
+ 
+     if n_gates <= block_size:
+@@ -457,8 +509,12 @@
+     max_memory_bytes: int | None,
+     vmapped_phase_func: Callable | None,
+     phase_fn_params: ArrayLike | None,
++    precision: QuditPrecision | None = None,
+ ) -> jnp.ndarray:
+     """Assemble the accumulated phase-difference matrix from all weight groups."""
++    contribution = (
++        _group_block_contribution if precision is None else _rounded_block_contribution(precision)
++    )
+     n_samples = samples.shape[0]
+     n_obs = l_vecs.shape[0]
+     theta = jnp.asarray(gates_params).astype(_REAL_DTYPE)
+@@ -470,7 +526,7 @@
+     accumulated = jnp.zeros((n_obs, n_samples), dtype=_REAL_DTYPE)
+     for group in gate_groups:
+         if max_memory_bytes is None:
+-            accumulated = accumulated + _group_block_contribution(
++            accumulated = accumulated + contribution(
+                 theta_ext,
+                 samples_t,
+                 l_t,
+@@ -482,12 +538,14 @@
+         else:
+             block_size = _qudit_phase_block_size(max_memory_bytes, group.omega, n_samples, n_obs)
+             accumulated = accumulated + _group_phase_diffs(
+-                theta_ext, samples_t, l_t, dims_f, group, block_size
++                theta_ext, samples_t, l_t, dims_f, group, block_size, precision
+             )
+ 
+     if vmapped_phase_func is not None:
+         accumulated += vmapped_phase_func(phase_fn_params, samples, l_vecs).astype(_REAL_DTYPE)
+ 
++    if precision is not None:
++        accumulated = precision.phases(accumulated)
+     return accumulated
+ 
+ 
+@@ -723,12 +781,19 @@
+             max_memory_bytes,
+             vmapped_phase_func,
+             phase_fn_params,
++            config.precision,
+         )
+ 
+         state_elems = config.init_state_elems if init_state_elems is None else init_state_elems
+         state_amps = config.init_state_amps if init_state_amps is None else init_state_amps
+ 
+-        integrand = obs_pm * jnp.exp(1j * accumulated_phase_diffs).astype(_COMPLEX_DTYPE)
++        phase_factors = jnp.exp(1j * accumulated_phase_diffs).astype(_COMPLEX_DTYPE)
++        if config.precision is not None:
++            phase_factors = jax.lax.complex(
++                config.precision.cosines(jnp.real(phase_factors)),
++                config.precision.cosines(jnp.imag(phase_factors)),
++            )
++        integrand = obs_pm * phase_factors
+         if state_elems is not None and state_amps is not None:
+             H = _compute_initial_state_correction(samples, l_f, state_elems, state_amps, dims)
+             integrand = integrand * H

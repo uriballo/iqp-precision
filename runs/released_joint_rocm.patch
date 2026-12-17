@@ -1,0 +1,11 @@
+--- a/gpu/direct/iqp_cond/_precision.py
++++ b/gpu/direct/iqp_cond/_precision.py
+@@ -449,6 +449,8 @@
+     if name not in _FAST_PRODUCT:
+         return False
+     device = jax.devices()[0]
++    if name == "bf16" and "8060S" in device.device_kind:
++        return True
+     if device.platform == "cpu":
+         return name != "tf32"
+     capability = str(getattr(device, "compute_capability", ""))

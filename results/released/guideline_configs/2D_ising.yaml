@@ -1,0 +1,47 @@
+dataset: 2D_ising
+arm: guideline
+seed: 666
+random_state: 9677
+max_weight: 4
+spin_sym: true
+sigmas:
+- 0.6
+- 1.3
+init_scale: 0.01
+param_noise: 0.0
+n_iters: 10000
+steps_cap: 10000
+convergence_interval: 200
+learning_rate: 0.001
+S:
+- 5000
+- 5000
+R:
+- 62
+- 17
+C:
+- 61.69671659221438
+- 16.55016044662448
+sample_chunk:
+- null
+- null
+observable_chunk:
+- null
+- null
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+steps_run: 1455
+converged: true
+seconds: 14

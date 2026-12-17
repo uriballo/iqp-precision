@@ -1,0 +1,29 @@
+# Ising and eight blobs (16 qubits), cosine decay to zero, equal compute (COSINE=1 EQUAL=1): guideline 81 013 steps, s-only and format-only 16 000; seeds 666, 1, 2, 3; exact evaluation at checkpoints.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. COSINE=1 EQUAL=1 XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.published_recipes.batch2_long {dataset} {arm} {seed}
+dataset, arm, seed
+2D_ising, guideline, 666
+2D_ising, guideline, 1
+2D_ising, guideline, 2
+2D_ising, guideline, 3
+2D_ising, s-only, 666
+2D_ising, s-only, 1
+2D_ising, s-only, 2
+2D_ising, s-only, 3
+2D_ising, format-only, 666
+2D_ising, format-only, 1
+2D_ising, format-only, 2
+2D_ising, format-only, 3
+8_blobs, guideline, 666
+8_blobs, guideline, 1
+8_blobs, guideline, 2
+8_blobs, guideline, 3
+8_blobs, s-only, 666
+8_blobs, s-only, 1
+8_blobs, s-only, 2
+8_blobs, s-only, 3
+8_blobs, format-only, 666
+8_blobs, format-only, 1
+8_blobs, format-only, 2
+8_blobs, format-only, 3

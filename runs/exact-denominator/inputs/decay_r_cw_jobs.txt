@@ -1,0 +1,10 @@
+curieweiss, 16, w2, 4, C, 0
+curieweiss, 16, w2, 4, C, 1
+curieweiss, 16, w2, 4, C, 2
+curieweiss, 16, w2, 4, C, 3
+curieweiss, 16, w2, 4, C, 4
+curieweiss, 16, w2, 4, all, 0
+curieweiss, 16, w2, 4, all, 1
+curieweiss, 16, w2, 4, all, 2
+curieweiss, 16, w2, 4, all, 3
+curieweiss, 16, w2, 4, all, 4

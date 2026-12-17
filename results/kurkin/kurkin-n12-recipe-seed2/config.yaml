@@ -1,0 +1,20 @@
+C: 698.0013259751425
+N: 2000
+R: 699
+S: 2000
+arm: recipe
+eval_every: 100
+lr: 0.001
+max_weight: 6
+n: 12
+precision:
+  cosines: bf16
+  gemm_inputs: bf16
+  phase_gradient: nvfp4
+  phases: bf16
+  ratios: bf16
+  statistics: fp32
+seconds: 53
+seed: 2
+sigma: 1.0e-06
+steps: 10000

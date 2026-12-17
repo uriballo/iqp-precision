@@ -1,0 +1,73 @@
+# observables_step_floor (2026-12-03): the step-size floor for the floor figure, the runs observables_r_multiples_s_and_n/observables_large_step did not cover.
+# Settings: ising-n16-square-b4, isingcold-n16-square-b4, mnist-n16-w2-b4, teacher-n16-w2-b4, bas-n16-heavyhex-conv,
+# ising-n16-heavyhex-b4. Arms: Ck0.5, C, Ck2, Ck4, Ck8 and the analytical kernel (all) at a constant LR 1e-2
+# (COSINE=0, same as unset), plus the decayed endpoint, C and all with COSINE=1 at LR 1e-2. 16 000 steps for every arm
+# (MATCH unset: equal steps), S = N = 5000, fp32, seeds 0-2, readouts every 1000 steps. Existing lr0.01 runs (observables_r_multiples_s_and_n,
+# observables_large_step, PROBE=100 on its own key, so the same trajectories) are reused; this queues only the missing ones.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. STEPS={steps} LR={lr} COSINE={cos} python -m experiments.precision_study.bench {problem} {nq} {student} {kernel} {mode} {seed}
+problem, nq, student, kernel, mode, seed, steps, lr, cos
+ising, 16, square, 4, Ck0.5, 0, 16000, 0.01, 0
+ising, 16, square, 4, Ck0.5, 1, 16000, 0.01, 0
+ising, 16, square, 4, Ck0.5, 2, 16000, 0.01, 0
+ising, 16, square, 4, Ck8, 0, 16000, 0.01, 0
+ising, 16, square, 4, Ck8, 1, 16000, 0.01, 0
+ising, 16, square, 4, Ck8, 2, 16000, 0.01, 0
+isingcold, 16, square, 4, Ck8, 0, 16000, 0.01, 0
+isingcold, 16, square, 4, Ck8, 1, 16000, 0.01, 0
+isingcold, 16, square, 4, Ck8, 2, 16000, 0.01, 0
+mnist, 16, w2, 4, Ck0.5, 0, 16000, 0.01, 0
+mnist, 16, w2, 4, Ck0.5, 1, 16000, 0.01, 0
+mnist, 16, w2, 4, Ck0.5, 2, 16000, 0.01, 0
+mnist, 16, w2, 4, Ck8, 0, 16000, 0.01, 0
+mnist, 16, w2, 4, Ck8, 1, 16000, 0.01, 0
+mnist, 16, w2, 4, Ck8, 2, 16000, 0.01, 0
+teacher, 16, w2, 4, Ck0.5, 0, 16000, 0.01, 0
+teacher, 16, w2, 4, Ck0.5, 1, 16000, 0.01, 0
+teacher, 16, w2, 4, Ck0.5, 2, 16000, 0.01, 0
+teacher, 16, w2, 4, Ck8, 0, 16000, 0.01, 0
+teacher, 16, w2, 4, Ck8, 1, 16000, 0.01, 0
+teacher, 16, w2, 4, Ck8, 2, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck0.5, 0, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck0.5, 1, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck0.5, 2, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck2, 0, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck2, 1, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck2, 2, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck4, 0, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck4, 1, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck4, 2, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck8, 0, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck8, 1, 16000, 0.01, 0
+bas, 16, heavyhex, conv, Ck8, 2, 16000, 0.01, 0
+bas, 16, heavyhex, conv, C, 0, 16000, 0.01, 1
+bas, 16, heavyhex, conv, C, 1, 16000, 0.01, 1
+bas, 16, heavyhex, conv, C, 2, 16000, 0.01, 1
+bas, 16, heavyhex, conv, all, 0, 16000, 0.01, 1
+bas, 16, heavyhex, conv, all, 1, 16000, 0.01, 1
+bas, 16, heavyhex, conv, all, 2, 16000, 0.01, 1
+ising, 16, heavyhex, 4, Ck0.5, 0, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck0.5, 1, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck0.5, 2, 16000, 0.01, 0
+ising, 16, heavyhex, 4, C, 0, 16000, 0.01, 0
+ising, 16, heavyhex, 4, C, 1, 16000, 0.01, 0
+ising, 16, heavyhex, 4, C, 2, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck2, 0, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck2, 1, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck2, 2, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck4, 0, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck4, 1, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck4, 2, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck8, 0, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck8, 1, 16000, 0.01, 0
+ising, 16, heavyhex, 4, Ck8, 2, 16000, 0.01, 0
+ising, 16, heavyhex, 4, all, 0, 16000, 0.01, 0
+ising, 16, heavyhex, 4, all, 1, 16000, 0.01, 0
+ising, 16, heavyhex, 4, all, 2, 16000, 0.01, 0
+ising, 16, heavyhex, 4, C, 0, 16000, 0.01, 1
+ising, 16, heavyhex, 4, C, 1, 16000, 0.01, 1
+ising, 16, heavyhex, 4, C, 2, 16000, 0.01, 1
+ising, 16, heavyhex, 4, all, 0, 16000, 0.01, 1
+ising, 16, heavyhex, 4, all, 1, 16000, 0.01, 1
+ising, 16, heavyhex, 4, all, 2, 16000, 0.01, 1

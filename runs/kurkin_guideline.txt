@@ -1,0 +1,39 @@
+# Kurkin et al.'s parity-check benchmarks (arXiv:2510.08476, App. H) at S = N and R = ceil(C) (2026-12-02):
+# n = 12, 14, 16, every generator up to weight 6, sigma = 1e-6, Adam 1e-3, 10 000 steps, 5 seeds, exact TVD every
+# 100 steps. Arms in queue order: the 16-bit recipe (bf16, fp32 accumulation and statistics, NVFP4 backward), then fp32.
+# 30 runs from this list. Library: per-op-precision at 6813e37.
+# This pre-release library state is not publicly available; v0.11.0 is the reference release.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.precision_study.kurkin {n} {arm} {seed}
+n, arm, seed
+16, recipe, 1
+16, recipe, 2
+16, recipe, 3
+16, recipe, 4
+16, recipe, 5
+14, recipe, 1
+14, recipe, 2
+14, recipe, 3
+14, recipe, 4
+14, recipe, 5
+12, recipe, 1
+12, recipe, 2
+12, recipe, 3
+12, recipe, 4
+12, recipe, 5
+16, fp32, 1
+16, fp32, 2
+16, fp32, 3
+16, fp32, 4
+16, fp32, 5
+14, fp32, 1
+14, fp32, 2
+14, fp32, 3
+14, fp32, 4
+14, fp32, 5
+12, fp32, 1
+12, fp32, 2
+12, fp32, 3
+12, fp32, 4
+12, fp32, 5

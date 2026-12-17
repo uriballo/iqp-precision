@@ -1,0 +1,42 @@
+dataset: 2D_ising
+arm: s-only
+seed: 2
+random_state: 26348
+max_weight: 4
+spin_sym: true
+sigmas:
+- 0.6
+- 1.3
+init_scale: 0.01
+param_noise: 0.0
+steps: 16000
+stopping_rule: false
+checkpoints: every 500 steps to 16000, then every 2000, and the last
+learning_rate: 0.001
+schedule: cosine decay to zero
+S:
+- 5000
+- 5000
+R:
+- 1000
+- 1000
+C:
+- 61.69671659221438
+- 16.55016044662448
+S_R_per_step: 10000000
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+precision_note: batch2.RECIPE for every arm (batch2.py ran s-only and r-only in fp32)
+seconds: 99

@@ -1,0 +1,41 @@
+# NVFP4 parameter flips (2026-12-10): the forward product's parameter input in NVFP4, the rest fp32, so the 4-bit
+# column of Fig. 4 is NVFP4 for both matrix-product inputs (the backward input already ran NVFP4). NVFP4 is a
+# matrix-product input format, and the library accepts it only there, so phase sums, cosines and statistics keep
+# no 4-bit NVFP4 cell. 16 qubits, Ising and teacher, complete 2-local, Gaussian mean weight 4 and 2 and the
+# convolutional kernel, N = 5000, 16 000 steps, seeds 0-4; paired by seed with the existing P (fp32) runs of
+# formats_per_operation_stage1 (weight 4) and the kernel batch (weight 2, convolutional), on the same per-op-precision
+# library state as those references. 30 runs, about 1 GPU-hour.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. XLA_FLAGS=--xla_allow_excess_precision=false NROWS={nrows} STEPS={steps} python -m experiments.precision_study.bench {problem} {nq} {student} {kernel} {mode} {seed}
+problem, nq, student, kernel, mode, seed, nrows, steps
+ising, 16, w2, 4, Pgemm_inputs.nvfp4, 0, 5000, 16000
+ising, 16, w2, 4, Pgemm_inputs.nvfp4, 1, 5000, 16000
+ising, 16, w2, 4, Pgemm_inputs.nvfp4, 2, 5000, 16000
+ising, 16, w2, 4, Pgemm_inputs.nvfp4, 3, 5000, 16000
+ising, 16, w2, 4, Pgemm_inputs.nvfp4, 4, 5000, 16000
+teacher, 16, w2, 4, Pgemm_inputs.nvfp4, 0, 5000, 16000
+teacher, 16, w2, 4, Pgemm_inputs.nvfp4, 1, 5000, 16000
+teacher, 16, w2, 4, Pgemm_inputs.nvfp4, 2, 5000, 16000
+teacher, 16, w2, 4, Pgemm_inputs.nvfp4, 3, 5000, 16000
+teacher, 16, w2, 4, Pgemm_inputs.nvfp4, 4, 5000, 16000
+ising, 16, w2, 2, Pgemm_inputs.nvfp4, 0, 5000, 16000
+ising, 16, w2, 2, Pgemm_inputs.nvfp4, 1, 5000, 16000
+ising, 16, w2, 2, Pgemm_inputs.nvfp4, 2, 5000, 16000
+ising, 16, w2, 2, Pgemm_inputs.nvfp4, 3, 5000, 16000
+ising, 16, w2, 2, Pgemm_inputs.nvfp4, 4, 5000, 16000
+teacher, 16, w2, 2, Pgemm_inputs.nvfp4, 0, 5000, 16000
+teacher, 16, w2, 2, Pgemm_inputs.nvfp4, 1, 5000, 16000
+teacher, 16, w2, 2, Pgemm_inputs.nvfp4, 2, 5000, 16000
+teacher, 16, w2, 2, Pgemm_inputs.nvfp4, 3, 5000, 16000
+teacher, 16, w2, 2, Pgemm_inputs.nvfp4, 4, 5000, 16000
+ising, 16, w2, conv, Pgemm_inputs.nvfp4, 0, 5000, 16000
+ising, 16, w2, conv, Pgemm_inputs.nvfp4, 1, 5000, 16000
+ising, 16, w2, conv, Pgemm_inputs.nvfp4, 2, 5000, 16000
+ising, 16, w2, conv, Pgemm_inputs.nvfp4, 3, 5000, 16000
+ising, 16, w2, conv, Pgemm_inputs.nvfp4, 4, 5000, 16000
+teacher, 16, w2, conv, Pgemm_inputs.nvfp4, 0, 5000, 16000
+teacher, 16, w2, conv, Pgemm_inputs.nvfp4, 1, 5000, 16000
+teacher, 16, w2, conv, Pgemm_inputs.nvfp4, 2, 5000, 16000
+teacher, 16, w2, conv, Pgemm_inputs.nvfp4, 3, 5000, 16000
+teacher, 16, w2, conv, Pgemm_inputs.nvfp4, 4, 5000, 16000

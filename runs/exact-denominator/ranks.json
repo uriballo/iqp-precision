@@ -1,0 +1,216 @@
+{
+  "bas-16-5000-conv": {
+    "rank": 16.67212203011952,
+    "rows": "150b57fc5c7d116e470082041a7c1aad4703ef053d0d215fbb94814a50fc9932"
+  },
+  "bas-16-5000-g4": {
+    "rank": 27.79483104088711,
+    "rows": "150b57fc5c7d116e470082041a7c1aad4703ef053d0d215fbb94814a50fc9932"
+  },
+  "curieweiss-16-5000-g4": {
+    "rank": 53.78680219333212,
+    "rows": "5ebea4b7738906695cce466f1ff87fb541f68154ced20d3914210d375385a610"
+  },
+  "ising-16-5000-aniso4": {
+    "rank": 38.36938265392364,
+    "rows": "2ff34c3548e5331a1ead4dd38bbef006edfdbe1ecf667e5584b01307a6bb47a9"
+  },
+  "ising-16-5000-conv": {
+    "rank": 28.236814184906073,
+    "rows": "2ff34c3548e5331a1ead4dd38bbef006edfdbe1ecf667e5584b01307a6bb47a9"
+  },
+  "ising-16-5000-g2": {
+    "rank": 16.512632593897493,
+    "rows": "2ff34c3548e5331a1ead4dd38bbef006edfdbe1ecf667e5584b01307a6bb47a9"
+  },
+  "ising-16-5000-g4": {
+    "rank": 43.178945677261616,
+    "rows": "2ff34c3548e5331a1ead4dd38bbef006edfdbe1ecf667e5584b01307a6bb47a9"
+  },
+  "ising-16-5000-mix2-8": {
+    "rank": 42.92399790769858,
+    "rows": "2ff34c3548e5331a1ead4dd38bbef006edfdbe1ecf667e5584b01307a6bb47a9"
+  },
+  "ising-16-5000-rmix3": {
+    "rank": 29.57164930911037,
+    "rows": "2ff34c3548e5331a1ead4dd38bbef006edfdbe1ecf667e5584b01307a6bb47a9"
+  },
+  "ising-16-50000-g4": {
+    "rank": 43.17910456129575,
+    "rows": "aca70b9a479292faa8297c78077b7878c095b36158a7aaeba9d35dcb0003467f"
+  },
+  "ising-16-50000-g8": {
+    "rank": 67.55243362501469,
+    "rows": "aca70b9a479292faa8297c78077b7878c095b36158a7aaeba9d35dcb0003467f"
+  },
+  "mnist-16-5000-conv": {
+    "rank": 21.151629555540985,
+    "rows": "b8947e414190981823cbeefa3475e75ce4defa889859ae7b4cd9175f2b6b45bb"
+  },
+  "mnist-16-5000-g4": {
+    "rank": 33.86722959957361,
+    "rows": "b8947e414190981823cbeefa3475e75ce4defa889859ae7b4cd9175f2b6b45bb"
+  },
+  "teacher-16-5000-aniso4": {
+    "rank": 153.5503111794616,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-5000-conv": {
+    "rank": 54.42137414306171,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-5000-g2": {
+    "rank": 59.49689102190256,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-5000-g4": {
+    "rank": 201.15669794037058,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-5000-g8": {
+    "rank": 505.2050115309341,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-5000-mix2-8": {
+    "rank": 214.43122306966717,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-5000-rmix3": {
+    "rank": 105.25644972772518,
+    "rows": "a4a5406e29d34a062d13fba982dd21ac447634240f7c368f400d05418535a895"
+  },
+  "teacher-16-50000-aniso4": {
+    "rank": 151.46664304418087,
+    "rows": "f275f4d76105ff6df1a32f71bb5acf6b56ccf1262fc49016838c5b4a3cf7c83c"
+  },
+  "teacher-16-50000-conv": {
+    "rank": 54.19032356844934,
+    "rows": "f275f4d76105ff6df1a32f71bb5acf6b56ccf1262fc49016838c5b4a3cf7c83c"
+  },
+  "teacher-16-50000-g2": {
+    "rank": 59.47610054214385,
+    "rows": "f275f4d76105ff6df1a32f71bb5acf6b56ccf1262fc49016838c5b4a3cf7c83c"
+  },
+  "teacher-16-50000-g4": {
+    "rank": 202.6779624787737,
+    "rows": "f275f4d76105ff6df1a32f71bb5acf6b56ccf1262fc49016838c5b4a3cf7c83c"
+  },
+  "teacher-16-50000-g8": {
+    "rank": 519.6602146361271,
+    "rows": "f275f4d76105ff6df1a32f71bb5acf6b56ccf1262fc49016838c5b4a3cf7c83c"
+  },
+  "chain-32-5000-g4": {
+    "rank": 33.75992966166206,
+    "rows": "3e282f08d9823e31ca10235b012bbe217670df646bd1cddf98c5b4a65c603332",
+    "draws": 1024,
+    "relative_se": 0.007187729876555449
+  },
+  "curieweiss-32-5000-g4": {
+    "rank": 88.95656146583526,
+    "rows": "9e31dc3a57ce1f4463f00f615c897b4fc95c4612829460d2c6a8c9e34dacf063",
+    "draws": 512,
+    "relative_se": 0.006457650520659299
+  },
+  "tiled-32-5000-g4": {
+    "rank": 640.7047197510635,
+    "rows": "744b679ac9821739687a5f9455715577944a034318d625d388c862be20df5335",
+    "draws": 512,
+    "relative_se": 0.005397244436978606
+  },
+  "lattice-36-5000-g4": {
+    "rank": 53.06744251014393,
+    "rows": "9257ce1dfcabf511ed4b3d8a3cca132035801c0571d36a37324ecd06e5a1f182",
+    "draws": 512,
+    "relative_se": 0.008367650406129573
+  },
+  "chain-64-5000-g4": {
+    "rank": 31.055955180598623,
+    "rows": "f95d5bf82a19528cb6af94e9aeaf74f114449825ab4c577a4d2cf4f17977dcca",
+    "draws": 1024,
+    "relative_se": 0.007887191423140975
+  },
+  "curieweiss-64-5000-g4": {
+    "rank": 100.51554660087474,
+    "rows": "eec80708ee37eb358ccbd70d201c8ed6b003565950607a00128df8049999b604",
+    "draws": 512,
+    "relative_se": 0.007866853204726028
+  },
+  "lattice-64-5000-conv": {
+    "rank": 129.82901129383595,
+    "rows": "0968a9e78aafdfcc9e1018589c64463badbec915420e6228ce7cb894aeb77373",
+    "draws": 512,
+    "relative_se": 0.008757736633377677
+  },
+  "lattice-64-5000-g4": {
+    "rank": 314.33791018607417,
+    "rows": "0968a9e78aafdfcc9e1018589c64463badbec915420e6228ce7cb894aeb77373",
+    "draws": 512,
+    "relative_se": 0.004080138675387383
+  },
+  "lattice-64-5000-mix2-8": {
+    "rank": 219.36670108716174,
+    "rows": "0968a9e78aafdfcc9e1018589c64463badbec915420e6228ce7cb894aeb77373",
+    "draws": 512,
+    "relative_se": 0.002633201202815861
+  },
+  "tiled-64-5000-g4": {
+    "rank": 1394.4260915525708,
+    "rows": "4da4d5665cecb3e79450a3c09c644aada8ae29f03a86a5f2a4ffd6e1b8b02ce9",
+    "draws": 512,
+    "relative_se": 0.005310887193706875
+  },
+  "lattice-100-5000-g4": {
+    "rank": 176.19292477416496,
+    "rows": "bc3ce1b8ad046f1d12f89d4403005ec4dd862e7c7d8e574700d57b35078bf009",
+    "draws": 512,
+    "relative_se": 0.005452464637077826
+  },
+  "chain-128-5000-g4": {
+    "rank": 31.997355498943755,
+    "rows": "4fb8b209bd5a935882f8cedc2870808a1bbce49241b29ec25f2479821f8e2f72",
+    "draws": 1024,
+    "relative_se": 0.007885609289664138
+  },
+  "curieweiss-128-5000-g4": {
+    "rank": 105.71848982540972,
+    "rows": "cabcc7e4234931901475a01ad2c5aed20fab4a8711ef47d61770e71579f17861",
+    "draws": 512,
+    "relative_se": 0.00853314197021234
+  },
+  "tiled-128-5000-g4": {
+    "rank": 2305.648399983733,
+    "rows": "b027bb4e2bae6a72a8268e5feb5c66a2c18f7875b1923ed55ba6d75105e0fccc",
+    "draws": 512,
+    "relative_se": 0.0057052883335082195
+  },
+  "chain-256-5000-g4": {
+    "rank": 33.70707771339761,
+    "rows": "875e77511b9d916528af38836d5bdb9b32ba5bc5189af8f6211febb6c2d4ae7e",
+    "draws": 1024,
+    "relative_se": 0.007785871149080134
+  },
+  "curieweiss-256-5000-g4": {
+    "rank": 104.85311319670866,
+    "rows": "761dc8742544c345508d604d7dc12d995b3132673c0232c5f67387791d609849",
+    "draws": 512,
+    "relative_se": 0.009555178008503211
+  },
+  "curieweiss-256-5000-g8": {
+    "rank": 1886.3613247241458,
+    "rows": "761dc8742544c345508d604d7dc12d995b3132673c0232c5f67387791d609849",
+    "draws": 512,
+    "relative_se": 0.0025339776417800278
+  },
+  "curieweiss-256-5000-mix2-8": {
+    "rank": 74.39132178005669,
+    "rows": "761dc8742544c345508d604d7dc12d995b3132673c0232c5f67387791d609849",
+    "draws": 512,
+    "relative_se": 0.005769656551174974
+  },
+  "lattice-256-5000-g4": {
+    "rank": 1726.5685249119663,
+    "rows": "05e31711f4a4f87dd743ec5dd1c19779a419dea997d3fd299e3a8a082949e161",
+    "draws": 512,
+    "relative_se": 0.0016743766145548603
+  }
+}

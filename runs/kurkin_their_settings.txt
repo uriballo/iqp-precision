@@ -1,0 +1,22 @@
+# Kurkin et al.'s parity-check benchmarks, their settings on our code (2026-12-02): S = R = 1000 in fp32, otherwise as
+# kurkin. 15 runs from this list. Library: per-op-precision at 6813e37.
+# This pre-release library state is not publicly available; v0.11.0 is the reference release.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. XLA_FLAGS=--xla_allow_excess_precision=false python -m experiments.precision_study.kurkin {n} {arm} {seed}
+n, arm, seed
+16, theirs, 1
+16, theirs, 2
+16, theirs, 3
+16, theirs, 4
+16, theirs, 5
+14, theirs, 1
+14, theirs, 2
+14, theirs, 3
+14, theirs, 4
+14, theirs, 5
+12, theirs, 1
+12, theirs, 2
+12, theirs, 3
+12, theirs, 4
+12, theirs, 5

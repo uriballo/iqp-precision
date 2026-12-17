@@ -1,0 +1,47 @@
+dataset: MNIST
+arm: guideline
+seed: 3
+random_state: 71530
+max_weight: 2
+spin_sym: false
+sigmas:
+- 9.88685997
+- 7.39053449
+- 3.38969025
+init_scale: 0.001
+param_noise: 0.0
+steps: 3000
+stopping_rule: false
+checkpoints: every 250 steps
+learning_rate: 0.001
+schedule: cosine decay to zero
+S:
+- 50000
+- 50000
+- 50000
+R:
+- 117
+- 153
+- 2460
+C:
+- 116.54785645971585
+- 152.15435418778517
+- 2459.545679805894
+S_R_per_step: 136500000
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+precision_note: batch2.RECIPE for every arm (Batch 2 ran s-only and r-only in fp32)
+seconds: 36503
+library: iqp-cond, guideline-s-n-r-c branch

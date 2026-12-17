@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+# regenerated figures
+figures/out/
+# full run folders written by the drivers; the derived data the paper uses are in results/
+experiments/precision_study/bench/
+experiments/precision_study/kurkin_runs/
+experiments/precision_study/gap_to_exact/
+experiments/precision_study/gap_to_exact_n/
+experiments/published_recipes/batch2_runs/
+experiments/published_recipes/calorimeter_runs/
+experiments/published_recipes/curie_weiss/runs*/
+experiments/published_recipes/data_raw/
+experiments/published_recipes/data/*
+!experiments/published_recipes/data/2D_ising_*.npy
+!experiments/published_recipes/data/8_blobs_*.npy
+.DS_Store
+experiments/published_recipes/external/
+experiments/precision_study/bench_gap/
+experiments/precision_study/bench_probe/
+experiments/published_recipes/graph_runs/
+experiments/published_recipes/graphs/runs/
+experiments/published_recipes/graphs/logs/
+experiments/published_recipes/curie_weiss/runs-smoke*/
+experiments/spectral/runs/
+# trained parameters of the released-model reruns (kept on disk; too large for git)
+results/released/runs/**/*.npy
+results/released/runs/**/*.npz
+figures/tikz/*.aux
+figures/tikz/*.log

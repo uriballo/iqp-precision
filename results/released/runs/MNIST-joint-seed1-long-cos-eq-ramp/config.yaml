@@ -1,0 +1,72 @@
+dataset: MNIST
+arm: joint
+seed: 1
+random_state: 98539
+max_weight: 2
+spin_sym: false
+sigmas:
+- 9.88685997
+- 7.39053449
+- 3.38969025
+init_scale: 0.001
+param_noise: 0.0
+steps: 336
+stopping_rule: false
+checkpoints: every 250 steps
+learning_rate: 0.001
+schedule: cosine decay to zero
+S:
+- 50000
+- 50000
+- 50000
+R:
+- 320
+- 320
+- 320
+C:
+- 116.54785645971585
+- 152.15435418778517
+- 2459.545679805894
+S_R_per_step: 27134400
+S_stages:
+- - 2211
+  - 2211
+  - 2211
+- - 7595
+  - 7595
+  - 7595
+- - 15654
+  - 15654
+  - 15654
+- - 25160
+  - 25160
+  - 25160
+- - 34666
+  - 34666
+  - 34666
+- - 42725
+  - 42725
+  - 42725
+- - 48109
+  - 48109
+  - 48109
+- - 50000
+  - 50000
+  - 50000
+precision:
+  gemm_inputs: bf16
+  gemm_accumulate: fp32
+  phases: bf16
+  statistics: fp32
+  ratios: bf16
+  variant: split
+  accumulation: hardware
+  rounding: nearest
+  scaling: amax
+  arithmetic: native
+  cosines: bf16
+  phase_gradient: nvfp4
+  backward_accumulate: fp32
+precision_note: batch2.RECIPE for every arm (Batch 2 ran s-only and r-only in fp32)
+seconds: 958
+library: iqp-cond, guideline-s-n-r-c branch

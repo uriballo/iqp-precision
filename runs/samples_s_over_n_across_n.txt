@@ -1,0 +1,48 @@
+# S/N sweep across N (2026-12-01): at N = 5000, S = N/4 (4x steps, equal compute) and S = 4N end level
+# with S = N. Does that hold at N = 500 and 50 000? S = N/4 and 4N with R = C, MATCH=1 (equal compute with S = N, R = C
+# at 16k steps); Ising square lattice and teacher pairwise; references (analytical kernel and R = C at S = N, 16k
+# steps) already exist at both N; 5 seeds, lr 1e-3.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. PROBE=100 MATCH=1 NROWS={nrows} python -m experiments.precision_study.bench {problem} {nq} {student} {kernel} {mode} {seed}
+problem, nq, student, kernel, mode, seed, nrows
+ising, 16, square, 4, Cs0.25, 0, 500
+ising, 16, square, 4, Cs0.25, 1, 500
+ising, 16, square, 4, Cs0.25, 2, 500
+ising, 16, square, 4, Cs0.25, 3, 500
+ising, 16, square, 4, Cs0.25, 4, 500
+ising, 16, square, 4, Cs4, 0, 500
+ising, 16, square, 4, Cs4, 1, 500
+ising, 16, square, 4, Cs4, 2, 500
+ising, 16, square, 4, Cs4, 3, 500
+ising, 16, square, 4, Cs4, 4, 500
+ising, 16, square, 4, Cs0.25, 0, 50000
+ising, 16, square, 4, Cs0.25, 1, 50000
+ising, 16, square, 4, Cs0.25, 2, 50000
+ising, 16, square, 4, Cs0.25, 3, 50000
+ising, 16, square, 4, Cs0.25, 4, 50000
+ising, 16, square, 4, Cs4, 0, 50000
+ising, 16, square, 4, Cs4, 1, 50000
+ising, 16, square, 4, Cs4, 2, 50000
+ising, 16, square, 4, Cs4, 3, 50000
+ising, 16, square, 4, Cs4, 4, 50000
+teacher, 16, w2, 4, Cs0.25, 0, 500
+teacher, 16, w2, 4, Cs0.25, 1, 500
+teacher, 16, w2, 4, Cs0.25, 2, 500
+teacher, 16, w2, 4, Cs0.25, 3, 500
+teacher, 16, w2, 4, Cs0.25, 4, 500
+teacher, 16, w2, 4, Cs4, 0, 500
+teacher, 16, w2, 4, Cs4, 1, 500
+teacher, 16, w2, 4, Cs4, 2, 500
+teacher, 16, w2, 4, Cs4, 3, 500
+teacher, 16, w2, 4, Cs4, 4, 500
+teacher, 16, w2, 4, Cs0.25, 0, 50000
+teacher, 16, w2, 4, Cs0.25, 1, 50000
+teacher, 16, w2, 4, Cs0.25, 2, 50000
+teacher, 16, w2, 4, Cs0.25, 3, 50000
+teacher, 16, w2, 4, Cs0.25, 4, 50000
+teacher, 16, w2, 4, Cs4, 0, 50000
+teacher, 16, w2, 4, Cs4, 1, 50000
+teacher, 16, w2, 4, Cs4, 2, 50000
+teacher, 16, w2, 4, Cs4, 3, 50000
+teacher, 16, w2, 4, Cs4, 4, 50000

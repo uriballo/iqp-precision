@@ -1,0 +1,23 @@
+# Teacher at N = 50 000, longer (2026-12-01): at 16k steps R = C ended +16% (2-49%) above the analytical
+# kernel with both arms still descending, while C barely moves with N (209 -> 210). Is the gap only speed (it shrinks
+# with steps), or must R grow with N (it persists and 4C narrows it)? Readouts every 1000 steps give 16k, 32k, 64k.
+# 3 arms x 5 seeds; constant lr 1e-3, S = N, the analytical kernel as reference.
+#
+# Each row is one run on one GPU, from the repository root:
+#   PYTHONPATH=. PROBE=100 NROWS=50000 STEPS=64000 python -m experiments.precision_study.bench {problem} {nq} {student} {kernel} {mode} {seed}
+problem, nq, student, kernel, mode, seed
+teacher, 16, w2, 4, all, 0
+teacher, 16, w2, 4, all, 1
+teacher, 16, w2, 4, all, 2
+teacher, 16, w2, 4, all, 3
+teacher, 16, w2, 4, all, 4
+teacher, 16, w2, 4, C, 0
+teacher, 16, w2, 4, C, 1
+teacher, 16, w2, 4, C, 2
+teacher, 16, w2, 4, C, 3
+teacher, 16, w2, 4, C, 4
+teacher, 16, w2, 4, Ck4, 0
+teacher, 16, w2, 4, Ck4, 1
+teacher, 16, w2, 4, Ck4, 2
+teacher, 16, w2, 4, Ck4, 3
+teacher, 16, w2, 4, Ck4, 4

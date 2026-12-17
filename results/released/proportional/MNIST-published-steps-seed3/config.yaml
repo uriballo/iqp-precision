@@ -1,0 +1,35 @@
+C_joint: 333.574136378163
+R:
+- 102
+- 115
+- 118
+S: 50000
+dataset: MNIST
+init_scale: 0.001
+learning_rate: 0.001
+library: 2f77788
+max_weight: 2
+optimizer: Adam
+param_noise: 0.0
+precision:
+  accumulation: hardware
+  arithmetic: native
+  backward_accumulate: fp32
+  cosines: bf16
+  gemm_accumulate: fp32
+  gemm_inputs: bf16
+  phase_gradient: nvfp4
+  phases: bf16
+  ratios: bf16
+  rounding: nearest
+  scaling: amax
+  statistics: fp32
+  variant: split
+schedule: cosine decay to zero
+seed: 3
+sigmas:
+- 9.88685997
+- 7.39053449
+- 3.38969025
+spin_sym: false
+steps: 3000
