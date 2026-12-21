@@ -293,8 +293,9 @@ def _time_runs(gpu: str, size: str = "ising1024", min_final_step: int = 4000,
 
 def make_time_to_loss() -> None:
     """Fig. 7: (a) 1024-qubit time-to-loss on B300, (b) step time of fp32 and the recipe per GPU and size."""
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(TEXT, 0.40 * TEXT), layout="constrained",
-                                     gridspec_kw={"width_ratios": [1.0, 1.1]})
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(TEXT, 0.39 * TEXT), layout="constrained",
+                                     gridspec_kw={"width_ratios": [1.0, 1.12]})
+    fig.get_layout_engine().set(wspace=0.04)
     grey = "0.35"
 
     # B300 has one complete fp32 cosine run (seed 0), so (a) shows that paired seed for both formats.
@@ -319,7 +320,7 @@ def make_time_to_loss() -> None:
     ax_a.set_title("(a) 1024-qubit Ising on NVIDIA B300", pad=6)
     ax_a.grid(axis="y", color="0.90", lw=0.5, zorder=0)
 
-    gpus = [("h100", "NVIDIA H100"), ("rtxpro6000", "NVIDIA RTX PRO 6000"), ("gb200", "NVIDIA B200"), ("gb300", "NVIDIA B300")]
+    gpus = [("h100", "NVIDIA H100"), ("rtxpro6000", "NVIDIA\nRTX PRO 6000"), ("gb200", "NVIDIA B200"), ("gb300", "NVIDIA B300")]
     sizes = [("ising256", 16000, "256 qubits"), ("ising1024", 4000, "1024 qubits")]
     centres = {}
     for row, (g, _) in enumerate(gpus[::-1]):
@@ -343,7 +344,7 @@ def make_time_to_loss() -> None:
                   fontsize=8, color="black")
     ax_b.set_xscale("log")
     ax_b.axvline(50, color="0.75", ls="--", lw=0.7, zorder=0)
-    ax_b.set_xlim(6, 1500)
+    ax_b.set_xlim(7.0, 1350)
     ax_b.set_xticks([10, 30, 100, 300, 1000], ["10", "30", "100", "300", "1000"])
     ax_b.set_yticks(range(len(gpus)), [name for _, name in gpus[::-1]])
     ax_b.set_ylim(-0.68, len(gpus) - 0.08)
