@@ -316,10 +316,10 @@ def make_time_to_loss() -> None:
     ax_a.tick_params(labelsize=8)
     ax_a.set_xlabel("Training wall-clock time [min]")
     ax_a.set_ylabel(r"Held-out test $\mathrm{MMD}^2$ [$10^{-3}$]")
-    ax_a.set_title("(a) 1024-qubit Ising on B300", pad=6)
+    ax_a.set_title("(a) 1024-qubit Ising on NVIDIA B300", pad=6)
     ax_a.grid(axis="y", color="0.90", lw=0.5, zorder=0)
 
-    gpus = [("h100", "H100"), ("rtxpro6000", "RTX PRO 6000"), ("gb200", "B200"), ("gb300", "B300")]
+    gpus = [("h100", "NVIDIA H100"), ("rtxpro6000", "NVIDIA RTX PRO 6000"), ("gb200", "NVIDIA B200"), ("gb300", "NVIDIA B300")]
     sizes = [("ising256", 16000, "256 qubits"), ("ising1024", 4000, "1024 qubits")]
     centres = {}
     for row, (g, _) in enumerate(gpus[::-1]):
@@ -356,7 +356,7 @@ def make_time_to_loss() -> None:
 
     handles = [plt.Line2D([], [], color=grey, ls="--", lw=1.5, marker="o", ms=4, label="fp32"),
                plt.Line2D([], [], color=GREEN, lw=1.7, marker="o", ms=4, label="fp16 forward, NVFP4 backward"),
-               plt.Line2D([], [], marker="D", ls="none", ms=4.0, color=GREEN, label="fp16 forward, fp8 backward (H100)")]
+               plt.Line2D([], [], marker="D", ls="none", ms=4.0, color=GREEN, label="fp16 forward, fp8 backward (NVIDIA H100)")]
     fig.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=8, handlelength=2.4, columnspacing=1.8)
     _save(fig, "time_to_loss")
 
