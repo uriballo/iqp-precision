@@ -1,4 +1,4 @@
-# How much precision does classical IQP training need?
+# Statistical and numerical precision for scaling classical IQP training on GPUs
 
 Scripts, run configurations and derived data for the paper of the same title by Oriol Balló-Gimbernat, Marcelo Sánchez
 and Fernando Vilariño.
@@ -111,4 +111,4 @@ and compares them with the saved scores. To retrain the guideline use
 The compact release keeps final parameters and curves for the cosine batch, per-seed estimates for the released
 models, and aggregate distance counts for statistical resolution. Full GPU checkpoints, optimizer states and
 the large external datasets remain outside the repository. The format and cost comparisons use the algorithms
-and assumptions in the manuscript. Figure 7 uses measured wall-clock times. The separate bit-operation and memory-traffic estimates come from the cost model.
+and assumptions in the manuscript. Figure 7 uses measured wall-clock times.

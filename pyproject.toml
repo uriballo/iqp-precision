@@ -1,7 +1,7 @@
 [project]
 name = "iqp-precision"
 version = "0.1.0"
-description = "Scripts, run configurations and derived data for the paper How much precision does classical IQP training need?"
+description = "Scripts, run configurations and derived data for the paper Statistical and numerical precision for scaling classical IQP training on GPUs"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

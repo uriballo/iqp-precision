@@ -2,7 +2,7 @@
 """Standalone PyTorch GPU benchmark: wall-clock time vs. test MMD^2 on 256-qubit 2D Ising.
 
 Reproduces the 256-qubit periodic 16x16 Ising lattice benchmark from the paper
-("How much precision does classical IQP training need?"), Table I and Fig. 6(b),
+("Statistical and numerical precision for scaling classical IQP training on GPUs"), Fig. 7,
 with zero external repository dependencies (PyTorch + NumPy, plus NVIDIA
 Transformer Engine for native FP8/NVFP4 Tensor Core GEMMs on H100/GB200).
 
