@@ -107,7 +107,7 @@ def make_formats_results() -> None:
     panels = [
         ("(a) Gaussian", ["ising-n16-w2-b4", "ising-n16-w2-b4-N50000",
                           "teacher-n16-w2-b4", "teacher-n16-w2-b4-T32000-N50000"]),
-        ("(b) Random kernel", ["ising-n16-w2-rmix3", "teacher-n16-w2-rmix3"]),
+        ("(b) Random", ["ising-n16-w2-rmix3", "teacher-n16-w2-rmix3"]),
         ("(c) Convolutional", ["ising-n16-w2-conv", "teacher-n16-w2-conv"]),
     ]
     rank = {"pass": 0, "unresolved": 1, "fail": 2}
@@ -127,9 +127,9 @@ def make_formats_results() -> None:
     plain_fp4 = {"phase differences", "cosines", "statistics"}  # NVFP4 applies only to matrix-product inputs
     cell_style = {  # colour-blind-safe: blue pass, vermilion fail, grey unresolved
         "pass": ("#d4e6f5", "#08519c", "pass"),
-        "unresolved": ("#e6e6e6", "0.3", "?"),
+        "unresolved": ("#e6e6e6", "0.25", "?"),
         "fail": ("#f8cfbd", "#a63603", "fail"),
-        "na": ("#f6f6f6", "0.62", "--"),
+        "na": ("#f6f6f6", "0.45", "–"),
     }
     nrows, ncols = len(rows), len(cols)
     fig, axes = plt.subplots(1, 3, figsize=(TEXT, 52 * MM), layout="constrained")
@@ -138,29 +138,29 @@ def make_formats_results() -> None:
             found = [rank[ops1[c][a][2]] for c in cases for a in arms if a in ops1.get(c, {})]
             return inv_rank[max(found)] if found else "na"
 
-        def cell(c, y, height, arms, dagger=False):
+        def cell(c, y, height, arms, dagger=False, joint_cell=False):
             bg, fg, sym = cell_style[worst(arms)]
             ax.add_patch(Rectangle((c, y), 1, height, facecolor=bg, edgecolor="white", lw=1.2))
-            ax.text(c + 0.5, y + height / 2, sym + ("$^\\dagger$" if dagger else ""), ha="center", va="center",
-                    color=fg, fontsize=8.2 if sym == "?" else 7.4,
-                    fontweight="normal" if sym == "--" else "bold")
+            label = f"{sym}\n(joint)" if joint_cell else sym + ("$^\\dagger$" if dagger else "")
+            ax.text(c + 0.5, y + height / 2, label, ha="center", va="center",
+                    color=fg, fontsize=8.5 if sym == "?" else 8.0, linespacing=1.15)
 
         for r, (rlabel, *col_arms) in enumerate(rows):
             for c, arms in enumerate(col_arms):
                 cell(c, nrows - 1 - r, 1, arms, c == 0 and rlabel in plain_fp4)
         for c, arms in zip((3, 4), joint):
-            cell(c, nrows - 4, 4, arms)
+            cell(c, nrows - 4, 4, arms, joint_cell=True)
         ax.set_xlim(0, ncols)
         ax.set_ylim(0, nrows)
         ax.set_xticks(np.arange(ncols) + 0.5)
-        ax.set_xticklabels(cols, fontsize=7.6)
+        ax.set_xticklabels(cols, fontsize=8.2)
         ax.set_yticks(np.arange(nrows) + 0.5)
-        ax.set_yticklabels([r[0] for r in reversed(rows)] if k == 0 else [], fontsize=7.8)
+        ax.set_yticklabels([r[0] for r in reversed(rows)] if k == 0 else [], fontsize=8.2)
         ax.tick_params(length=0)
         ax.set_title(title)
         for sp in ax.spines.values():
             sp.set_visible(False)
-    fig.supxlabel(r"? unresolved   -- not tested   $\dagger$ fp4 (E2M1) instead of NVFP4", fontsize=7.4, color="0.2")
+    fig.supxlabel(r"? unresolved        – not tested        $\dagger$ fp4 (E2M1) instead of NVFP4", fontsize=8, color="black")
     _save(fig, "formats_results")
 
 
@@ -292,30 +292,34 @@ def _time_runs(gpu: str, size: str = "ising1024", min_final_step: int = 4000,
 
 
 def make_time_to_loss() -> None:
-    """Fig. 7: (a) 1024-qubit time-to-loss on GB300, (b) step time of fp32 and the recipe per GPU and size."""
+    """Fig. 7: (a) 1024-qubit time-to-loss on B300, (b) step time of fp32 and the recipe per GPU and size."""
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(TEXT, 0.40 * TEXT), layout="constrained",
                                      gridspec_kw={"width_ratios": [1.0, 1.1]})
     grey = "0.35"
 
-    # GB300 has one complete fp32 cosine run (seed 0), so (a) shows that paired seed for both formats.
+    # B300 has one complete fp32 cosine run (seed 0), so (a) shows that paired seed for both formats.
     d = _time_runs("gb300", "ising1024", 4000, seeds=(0,))
     for key, st in [("fp32", dict(color=grey, ls="--", lw=1.5)), ("fp16_nvfp4", dict(color=GREEN, lw=1.7))]:
         t, y = d[key]["time"] / 60, d[key]["loss"] * 1e3
         ax_a.plot(t, y, zorder=4, **st)
         ax_a.plot(t[-1], y[-1], "o", ms=3.8, color=st["color"], zorder=5)
         ax_a.annotate(f"{t[-1]:.0f} min", (t[-1], y[-1]), xytext=(0, -5), textcoords="offset points",
-                      ha="center", va="top", fontsize=7, color=st["color"], fontweight="bold")
+                      ha="center", va="top", fontsize=8.2, color=st["color"])
+    speedup = d["fp32"]["time"][-1] / d["fp16_nvfp4"]["time"][-1]
+    ax_a.text(0.55, 0.66, f"{speedup:.1f}× faster", transform=ax_a.transAxes,
+              ha="center", va="center", fontsize=11, fontweight="bold", color=GREEN)
     ax_a.set_yscale("log")
-    ax_a.set_xlim(0, 46)
-    ax_a.set_ylim(1.1, 9)
+    ax_a.set_xlim(0, 47.5)
+    ax_a.set_ylim(0.95, 9)
     ax_a.set_yticks([1.5, 2, 3, 5, 8], ["1.5", "2", "3", "5", "8"])
     ax_a.yaxis.set_minor_locator(mpl.ticker.NullLocator())
+    ax_a.tick_params(labelsize=8)
     ax_a.set_xlabel("Training wall-clock time [min]")
     ax_a.set_ylabel(r"Held-out test $\mathrm{MMD}^2$ [$10^{-3}$]")
-    ax_a.set_title("(a) 1024-qubit Ising lattice on GB300")
+    ax_a.set_title("(a) 1024-qubit Ising on B300", pad=6)
     ax_a.grid(axis="y", color="0.90", lw=0.5, zorder=0)
 
-    gpus = [("h100", "H100"), ("rtxpro6000", "RTX PRO 6000"), ("gb200", "GB200"), ("gb300", "GB300")]
+    gpus = [("h100", "H100"), ("rtxpro6000", "RTX PRO 6000"), ("gb200", "B200"), ("gb300", "B300")]
     sizes = [("ising256", 16000, "256 qubits"), ("ising1024", 4000, "1024 qubits")]
     centres = {}
     for row, (g, _) in enumerate(gpus[::-1]):
@@ -329,29 +333,31 @@ def make_time_to_loss() -> None:
             ax_b.plot(fp32, row, "o", ms=4.6, color=grey, zorder=3)
             ax_b.plot(rec, row, marker, ms=4.6 if marker == "o" else 4.0, color=GREEN, zorder=3)
             big = size == "ising1024"
-            ax_b.text(mid, row + 0.14, f"{fp32 / rec:.1f}×", ha="center", va="bottom", fontsize=7.4 if big else 6.8,
+            ax_b.text(mid, row + 0.14, f"{fp32 / rec:.1f}×", ha="center", va="bottom", fontsize=8,
                       fontweight="bold" if big else "normal", color=GREEN if big else "0.3")
             if g == "gb300":
-                ax_b.text(rec, row - 0.16, f"{rec:.0f} ms" if big else f"{rec:.1f} ms", ha="center", va="top",
-                          fontsize=6.6, color=GREEN)
+                ax_b.text(rec, row - 0.18, f"{rec:.0f} ms" if big else f"{rec:.1f} ms", ha="center", va="top",
+                          fontsize=8, color=GREEN)
     for size, _, label in sizes:
-        ax_b.text(np.exp(np.mean(np.log(centres[size]))), len(gpus) - 0.42, label, ha="center", va="bottom",
-                  fontsize=7.4, color="0.25")
+        ax_b.text(np.exp(np.mean(np.log(centres[size]))), len(gpus) - 0.52, label, ha="center", va="bottom",
+                  fontsize=8, color="black")
     ax_b.set_xscale("log")
+    ax_b.axvline(50, color="0.75", ls="--", lw=0.7, zorder=0)
     ax_b.set_xlim(6, 1500)
     ax_b.set_xticks([10, 30, 100, 300, 1000], ["10", "30", "100", "300", "1000"])
     ax_b.set_yticks(range(len(gpus)), [name for _, name in gpus[::-1]])
-    ax_b.set_ylim(-0.45, len(gpus) - 0.2)
-    ax_b.tick_params(axis="y", length=0)
+    ax_b.set_ylim(-0.68, len(gpus) - 0.08)
+    ax_b.tick_params(axis="x", labelsize=8)
+    ax_b.tick_params(axis="y", length=0, labelsize=8)
     ax_b.spines["left"].set_visible(False)
     ax_b.set_xlabel("Time per training step [ms]")
-    ax_b.set_title("(b) Step time across GPUs")
+    ax_b.set_title("(b) Training step time across GPUs", pad=6)
     ax_b.grid(axis="x", color="0.90", lw=0.5, zorder=0)
 
     handles = [plt.Line2D([], [], color=grey, ls="--", lw=1.5, marker="o", ms=4, label="fp32"),
                plt.Line2D([], [], color=GREEN, lw=1.7, marker="o", ms=4, label="fp16 forward, NVFP4 backward"),
                plt.Line2D([], [], marker="D", ls="none", ms=4.0, color=GREEN, label="fp16 forward, fp8 backward (H100)")]
-    fig.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=7, handlelength=2.4, columnspacing=1.8)
+    fig.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=8, handlelength=2.4, columnspacing=1.8)
     _save(fig, "time_to_loss")
 
 
@@ -462,22 +468,22 @@ def gap_trajectories():
 
 
 # Line styles from the smallest count (fine dots) to the largest (solid); black for the guideline.
-GRID_STYLE = {0.125: (0, (1, 2.2)), 0.25: (0, (1, 1)), 0.5: (0, (3, 1.5, 1, 1.5)), 2.0: (0, (5, 1.5)), 4.0: "-"}
+GRID_STYLE = {0.125: (0, (1, 1.8)), 0.25: (0, (3, 1.5)), 0.5: (0, (4, 1.2, 1, 1.2)), 2.0: (0, (5, 1.5)), 4.0: "-"}
 
 
 def make_counts():
     """Fig. 5 follows the gap through training for each count."""
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(TEXT, 0.34 * TEXT), layout="constrained")
-    cmap = plt.get_cmap("cividis")
-    colours = {x: cmap(0.85 * k / (len(GRID) - 1)) for k, (x, _) in enumerate(GRID)}
+    fig.get_layout_engine().set(wspace=0.06)
+    colours = {0.125: "#08306b", 0.25: "#2171b5", 0.5: "#56B4E9", 2.0: "#c54b00", 4.0: "#e58316"}
     titles = [
-        r"(a) Analytical kernel, sampled moments ($S$)",
-        r"(b) Sampled kernel at $S = N$ ($R$)",
+        r"(a) Reference samples $S$ (training MMD$^2$)",
+        r"(b) Observables $R$ (population MMD$^2$)",
     ]
     for i, (ax, panel) in enumerate(zip(axes, gap_trajectories())):
         ax.set_title(titles[i])
         for x, (steps, med) in panel.items():
-            style = dict(color="k", lw=2.0, zorder=3) if x == 1 else dict(color=colours[x], lw=1.1, ls=GRID_STYLE[x])
+            style = dict(color="k", lw=2.0, zorder=3) if x == 1 else dict(color=colours[x], lw=1.15, ls=GRID_STYLE[x])
             ax.plot(steps, med, **style)
         if len(panel) < len(GRID):
             ax.text(0.5, 0.92, "[placeholder: runs pending]", transform=ax.transAxes, ha="center", fontsize=7,
@@ -487,19 +493,20 @@ def make_counts():
         ax.set_yticks([0.01, 0.1, 1, 10, 100], ["0.01", "0.1", "1", "10", "100"])
         ax.set_ylim(0.008, 150)
         ax.axhspan(0.008, 1.0, color="0.94", lw=0, zorder=0)
-        ax.axhline(1.0, color="0.65", ls="--", lw=0.7, zorder=1)
+        ax.axhline(1.0, color="0.45", ls="--", lw=0.75, zorder=1)
         if i == 0:
-            ax.text(450, 0.016, "gap < 1%", fontsize=7.0, color="0.4", ha="left", va="bottom")
+            ax.text(450, 0.016, "gap < 1%", fontsize=7.8, color="0.3", ha="left", va="bottom")
         ax.set_xlim(0, 16000)
-        ax.set_xticks([0, 4000, 8000, 12000, 16000], ["0", "4,000", "8,000", "12,000", "16,000"])
+        ax.set_xticks([0, 4000, 8000, 12000, 16000], ["0", "4k", "8k", "12k", "16k"])
+        ax.tick_params(labelsize=8)
         ax.grid(axis="y", color="0.9", lw=0.5)
         ax.set_xlabel("Training step")
-    axes[0].set_ylabel("Relative gap [%]")
+    axes[0].set_ylabel("Median absolute gap [%]")
     handles = [plt.Line2D([], [], color="k", lw=2.0) if x == 1 else
-               plt.Line2D([], [], color=colours[x], lw=1.1, ls=GRID_STYLE[x]) for x, _ in GRID]
-    names = [f"{name}$\\times$" for _, name in GRID]
-    fig.legend(handles, names, title=r"Multiple of guideline ($S=N$ in a, $R=C$ in b)", title_fontsize=7.6,
-               loc="outside lower center", ncols=6, handlelength=2.6, columnspacing=1.5)
+               plt.Line2D([], [], color=colours[x], lw=1.15, ls=GRID_STYLE[x]) for x, _ in GRID]
+    names = [r"1$\times$ (guideline)" if x == 1 else f"{name}$\\times$" for x, name in GRID]
+    fig.legend(handles, names, title=r"Relative count ($S/N$ or $R/C$)", title_fontsize=8, fontsize=8,
+               loc="outside lower center", ncols=6, handlelength=2.4, columnspacing=1.2)
     _save(fig, "counts")
 
     final = paired_gaps(16000)
@@ -618,24 +625,26 @@ def make_sampling_rank() -> None:
     """Sec. III.B: Published vs. guideline counts (S, R) and resulting per-step SR cost ratio across literature models."""
     rows = [
         ("Parity checks (16q)",       1000,  2000,  1000,  1784),
-        ("Ising lattice (16q)",       1000,  5000,  2000,    38),
-        ("Hopfield / Hamming (20q)",   400,  1000,  3072,    45.5),
+        ("2D Ising (16q)",            1000,  5000,  2000,    38),
+        ("Hopfield / Bernoulli (20q)", 400,  1000,  3072,    45.5),
         ("Clock model (36 qudits)",   1000, 10000,  1000,  1562),
         ("Cond. Curie–Weiss (64q)",   1024,   450,   512,   205.6),
         ("D-Wave (484q)",             1000, 10000,  3000,   104),
         ("MNIST (784q)",              1000, 50000,  3000,   335),
         ("Genomic (805q)",            1000,  3338,  3000,   792),
-        ("Scale-free (1000q)",        1000, 20000,  3000,   131),
+        ("Scale-free network (1000q)", 1000, 20000, 3000,   131),
         ("Cond. Curie–Weiss (2048q)", 5824,   450,  2880,   256.7),
     ]
 
     fig, (axS, axR, axSR) = plt.subplots(
         1, 3,
-        figsize=(TEXT, 0.35 * TEXT),
-        gridspec_kw={"width_ratios": [1.0, 1.0, 0.86], "wspace": 0.14},
+        figsize=(TEXT, 0.37 * TEXT),
+        gridspec_kw={"width_ratios": [1.0, 1.0, 0.96]},
         sharey=True,
+        layout="constrained",
     )
     y = np.arange(len(rows))[::-1]
+    pub_grey = "0.45"
 
     for i, (_, sp, sg, rp, rg) in enumerate(rows):
         yi = y[i]
@@ -645,17 +654,17 @@ def make_sampling_rank() -> None:
 
         col_s = BLUE_DARK if sg >= sp else GREEN
         axS.plot([sp, sg], [yi, yi], color=col_s, lw=1.6, zorder=2)
-        axS.plot(sp, yi, "s", ms=4.2, color="0.62", zorder=3)
+        axS.plot(sp, yi, "s", ms=4.2, color=pub_grey, zorder=3)
         axS.plot(sg, yi, "o", ms=4.8, mfc=col_s, mec=col_s, zorder=4)
 
         col_r = BLUE_DARK if rg >= rp else GREEN
         axR.plot([rp, rg], [yi, yi], color=col_r, lw=1.6, zorder=2)
-        axR.plot(rp, yi, "s", ms=4.2, color="0.62", zorder=3)
+        axR.plot(rp, yi, "s", ms=4.2, color=pub_grey, zorder=3)
         axR.plot(rg, yi, "o", ms=4.8, mfc=col_r, mec=col_r, zorder=4)
 
         ratio = (sg * rg) / (sp * rp)
         col_bar = GREEN if ratio < 1.0 else BLUE_DARK
-        axSR.barh(yi, np.log10(ratio), height=0.52, color=col_bar, alpha=0.85, zorder=3)
+        axSR.barh(yi, np.log10(ratio), height=0.52, color=col_bar, alpha=1.0, zorder=3)
         if ratio < 0.1:
             txt = f"{ratio:.3f}×"
         elif ratio < 1.0:
@@ -663,109 +672,112 @@ def make_sampling_rank() -> None:
         else:
             txt = f"{ratio:.1f}×"
         if ratio < 1.0:
-            axSR.text(np.log10(ratio) - 0.09, yi, txt, fontsize=6.6, color=col_bar, ha="right", va="center")
+            axSR.text(np.log10(ratio) - 0.09, yi, txt, fontsize=8, color=col_bar, ha="right", va="center")
         else:
-            axSR.text(np.log10(ratio) + 0.09, yi, txt, fontsize=6.6, color=col_bar, ha="left", va="center")
+            axSR.text(np.log10(ratio) + 0.09, yi, txt, fontsize=8, color=col_bar, ha="left", va="center")
 
     axS.set_xscale("log")
     axS.set_xlim(250, 90000)
     axS.set_xticks([300, 1000, 3000, 10000, 50000], ["300", "1k", "3k", "10k", "50k"])
     axS.axvline(1000, color="0.78", ls="--", lw=0.7, zorder=1)
     axS.set_yticks(y, [r[0] for r in rows])
-    axS.set_xlabel(r"Reference samples $S$")
     axS.set_title(r"(a) Reference samples $S$")
-    axS.tick_params(axis="y", length=0)
+    axS.tick_params(axis="y", length=0, labelsize=8)
+    axS.tick_params(axis="x", labelsize=8)
 
     axR.set_xscale("log")
     axR.set_xlim(25, 5000)
     axR.set_xticks([30, 100, 300, 1000, 3000], ["30", "100", "300", "1k", "3k"])
     axR.axvline(1000, color="0.78", ls="--", lw=0.7, zorder=1)
-    axR.set_xlabel(r"Observables $R$")
     axR.set_title(r"(b) Observables $R$")
     axR.tick_params(axis="y", length=0)
+    axR.tick_params(axis="x", labelsize=8)
 
     axSR.axvline(0.0, color="0.35", lw=0.8, zorder=2)
-    axSR.set_xlim(-3.75, 2.35)
+    axSR.set_xlim(-3.9, 2.6)
     axSR.set_xticks([-2, -1, 0, 1], ["0.01", "0.1", "1", "10"])
-    axSR.set_xlabel(r"Pairs/step ratio ($\times$)")
-    axSR.set_title(r"(c) Cost ratio ($SR$)")
+    minor_vals = [m * 10**e for e in (-3, -2, -1, 0, 1) for m in range(2, 10)]
+    axSR.set_xticks([np.log10(v) for v in minor_vals if -3.9 < np.log10(v) < 2.6], minor=True)
+    axSR.set_title("(c) Pairs/step ratio")
     axSR.tick_params(axis="y", length=0)
+    axSR.tick_params(axis="x", labelsize=8)
 
     handles = [
-        mpl.lines.Line2D([], [], marker="s", ls="none", ms=4.5, color="0.62", label="Published"),
+        mpl.lines.Line2D([], [], marker="s", ls="none", ms=4.5, color=pub_grey, label="Published"),
         mpl.lines.Line2D([], [], marker="o", ls="-", ms=4.8, lw=1.5, color=BLUE_DARK, label="Guideline (increased)"),
         mpl.lines.Line2D([], [], marker="o", ls="-", ms=4.8, lw=1.5, color=GREEN, label="Guideline (reduced)"),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.56, 1.12), ncol=3, handletextpad=0.4, columnspacing=1.3)
+    fig.legend(handles=handles, loc="outside lower center", fontsize=8, ncol=3, handletextpad=0.4, columnspacing=1.5)
 
     _save(fig, "sampling_rank")
 
 
 def make_number_formats() -> None:
     """Sec. IV: Academic IEEE-style bit-layout schematic for fp32, fp16, bf16, and NVFP4."""
-    fig, ax = plt.subplots(figsize=(COL, 0.64 * COL))
+    fig, ax = plt.subplots(figsize=(COL, 0.65 * COL))
     fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02)
 
-    sign_bg, sign_fg = "#e6e6e6", "0.25"
-    exp_bg, exp_fg = "#f8e3ba", "#8a5200"
+    sign_bg, sign_fg = "#e6e6e6", "black"
+    exp_bg, exp_fg = "#f8e3ba", "#7a4700"
     mant_bg, mant_fg = "#d4e6f5", "#08519c"
-    scale_bg, scale_fg = "#cfece3", "#00664b"
+    scale_bg, scale_fg = "#cfece3", "#005a42"
 
     rows = [
-        ("fp32", 1, 8, 23, r"$2^{-24}$", "accum., stats"),
+        ("fp32", 1, 8, 23, r"$2^{-24}$", "accumulation"),
         ("fp16", 1, 5, 10, r"$2^{-11}$", "forward pass"),
-        ("bf16", 1, 8, 7, r"$2^{-8}$", "amp. ratios"),
-        ("NVFP4", 1, 2, 1, r"$2^{-2}$", "bwd. grad."),
+        ("bf16", 1, 8, 7, r"$2^{-8}$", "amplitude ratios"),
+        ("NVFP4", 1, 2, 1, r"$2^{-2}$", "backward input"),
     ]
 
     ys = [3.25, 2.20, 1.15, 0.10]
-    h = 0.68
+    h = 0.70
+    col_fmt = -8.8
     x0 = 0.0
-    col_u = 35.6
-    col_role = 40.0
+    col_u = 35.4
+    col_role = 39.0
+    x_right = 58.2
 
-    hdr_y = 4.25
-    ax.text(-1.0, hdr_y, "Format", ha="right", va="bottom", fontsize=7.6, fontweight="bold", color="0.2")
-    ax.text(0.0, hdr_y, "Bit layout (s | exp | mantissa)", ha="left", va="bottom",
-            fontsize=7.6, fontweight="bold", color="0.2")
-    ax.text(col_u, hdr_y, r"$u$", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="0.2")
-    ax.text(col_role, hdr_y, "Role", ha="left", va="bottom", fontsize=7.6, fontweight="bold", color="0.2")
-    ax.plot([-9.6, 55.2], [4.12, 4.12], color="0.25", lw=0.65)
+    hdr_y = 4.28
+    ax.text(col_fmt, hdr_y, "Format", ha="left", va="bottom", fontsize=8.5, color="black")
+    ax.text(16.0, hdr_y, "Bit layout", ha="center", va="bottom", fontsize=8.5, color="black")
+    ax.text(col_u, hdr_y, r"$u$", ha="center", va="bottom", fontsize=8.5, color="black")
+    ax.text(col_role, hdr_y, "Role", ha="left", va="bottom", fontsize=8.5, color="black")
+    ax.plot([col_fmt, x_right], [4.14, 4.14], color="black", lw=0.7)
 
     for y, (name, s, e, m, u_tex, role) in zip(ys, rows):
-        ax.text(x0 - 1.0, y + h / 2, name, ha="right", va="center", fontsize=7.8, fontweight="bold", color="0.15")
-        ax.add_patch(Rectangle((x0, y), s, h, facecolor=sign_bg, edgecolor="0.55", lw=0.5))
-        ax.text(x0 + s / 2, y + h / 2, "1", ha="center", va="center", fontsize=6.4, color=sign_fg, fontweight="bold")
-        ax.add_patch(Rectangle((x0 + s, y), e, h, facecolor=exp_bg, edgecolor="#c49445", lw=0.5))
+        ax.text(col_fmt, y + h / 2, name, ha="left", va="center", fontsize=8.5, color="black")
+        ax.add_patch(Rectangle((x0, y), s, h, facecolor=sign_bg, edgecolor="0.45", lw=0.5))
+        ax.text(x0 + s / 2, y + h / 2, "1", ha="center", va="center", fontsize=6.8, color=sign_fg)
+        ax.add_patch(Rectangle((x0 + s, y), e, h, facecolor=exp_bg, edgecolor="#b88432", lw=0.5))
         ax.text(x0 + s + e / 2, y + h / 2, str(e), ha="center", va="center",
-                fontsize=7.3, color=exp_fg, fontweight="bold")
-        ax.add_patch(Rectangle((x0 + s + e, y), m, h, facecolor=mant_bg, edgecolor="#7fa9d1", lw=0.5))
+                fontsize=7.6, color=exp_fg)
+        ax.add_patch(Rectangle((x0 + s + e, y), m, h, facecolor=mant_bg, edgecolor="#6b9bc9", lw=0.5))
         ax.text(x0 + s + e + m / 2, y + h / 2, str(m), ha="center", va="center",
-                fontsize=6.4 if m == 1 else 7.3, color=mant_fg, fontweight="bold")
+                fontsize=6.8 if m == 1 else 7.6, color=mant_fg)
         if name == "NVFP4":
             bx = x0 + s + e + m + 1.8
-            ax.text(bx - 0.9, y + h / 2, "+", ha="center", va="center", fontsize=7.5, color="0.3")
-            ax.add_patch(Rectangle((bx, y), 19.6, h, facecolor=scale_bg, edgecolor="#5aa890", lw=0.5))
-            ax.text(bx + 9.8, y + h / 2, "E4M3 scale / 16", ha="center", va="center",
-                    fontsize=7.1, color=scale_fg, fontweight="bold")
-        ax.text(col_u, y + h / 2, u_tex, ha="center", va="center", fontsize=7.6, color="0.2")
-        ax.text(col_role, y + h / 2, role, ha="left", va="center", fontsize=7.4, color="0.25")
+            ax.text(bx - 0.9, y + h / 2, "+", ha="center", va="center", fontsize=8.0, color="black")
+            ax.add_patch(Rectangle((bx, y), 25.0, h, facecolor=scale_bg, edgecolor="#4c9980", lw=0.5))
+            ax.text(bx + 12.5, y + h / 2, "E4M3 per 16 values", ha="center", va="center",
+                    fontsize=7.8, color=scale_fg)
+        ax.text(col_u, y + h / 2, u_tex, ha="center", va="center", fontsize=8.0, color="black")
+        ax.text(col_role, y + h / 2, role, ha="left", va="center", fontsize=8.3, color="black")
 
-    ax.plot([-9.6, 55.2], [-0.14, -0.14], color="0.25", lw=0.65)
+    ax.plot([col_fmt, x_right], [-0.15, -0.15], color="black", lw=0.7)
 
     handles = [
         Rectangle((0, 0), 1, 1, facecolor=bg, edgecolor=ec, lw=0.5)
-        for bg, ec in ((sign_bg, "0.55"), (exp_bg, "#c49445"), (mant_bg, "#7fa9d1"), (scale_bg, "#5aa890"))
+        for bg, ec in ((sign_bg, "0.45"), (exp_bg, "#b88432"), (mant_bg, "#6b9bc9"), (scale_bg, "#4c9980"))
     ]
     ax.legend(
         handles, ["sign", "exponent", "mantissa", "block scale"],
-        loc="lower center", bbox_to_anchor=(0.48, -0.05),
-        ncols=4, fontsize=7.2, handlelength=0.95, handleheight=0.8,
-        handletextpad=0.35, columnspacing=0.95, frameon=False,
+        loc="lower center", bbox_to_anchor=(0.49, -0.06),
+        ncols=4, fontsize=8.2, handlelength=0.95, handleheight=0.8,
+        handletextpad=0.35, columnspacing=0.9, frameon=False,
     )
 
-    ax.set_xlim(-9.8, 55.6)
-    ax.set_ylim(-0.95, 4.85)
+    ax.set_xlim(col_fmt - 0.2, x_right + 0.2)
+    ax.set_ylim(-0.98, 4.90)
     ax.axis("off")
     _save(fig, "number_formats")
 
@@ -774,23 +786,23 @@ def make_equal_compute() -> None:
     """Fig. 9: equal-compute R and S sweep at matched total SR-pairs."""
     purple = "#6a3d9a"
     settings = [
-        ("Ising, 2-local ($C=44$)",            44, BLUE_DARK, "o",
+        ("Ising, 2-local ($\\lceil C\\rceil=44$)",            44, BLUE_DARK, "o",
          {0.25: -3.0, 0.5: -1.2, 1.0: 0.0, 2.0: 5.1, 4.0: 1660.0},
          {256: 3760.0, 1000: 4470.0},
          {0.25: -1.2, 1.0: 0.0, 4.0: 3600.0}),
-        ("Ising, square grid ($C=44$)",        44, SKY,       "s",
+        ("Ising, square grid ($\\lceil C\\rceil=44$)",        44, SKY,       "s",
          {0.25: -0.7, 0.5: -0.5, 1.0: 0.0, 2.0: 1.4, 4.0: 3.2},
          {256: 3.9, 1000: 9.2},
          {0.25: -0.8, 1.0: 0.0, 4.0: 3.5}),
-        ("Teacher, 2-local ($C=202$)",        202, ORANGE,    "^",
+        ("Teacher, 2-local ($\\lceil C\\rceil=202$)",        202, ORANGE,    "^",
          {0.25: -9.8, 0.5: -7.1, 1.0: 0.0, 2.0: 40.7, 4.0: 171.0},
          {256: 8.9, 1000: 252.0},
-         {0.25: -5.8, 1.0: 0.0, 4.0: 178.0}),
-        ("MNIST crop, 2-local ($C=34$)",       34, GREEN,     "D",
+         {0.25: -5.8, 1.0: 0.0, 4.0: 177.46}),
+        ("MNIST crop, 2-local ($\\lceil C\\rceil=34$)",       34, GREEN,     "D",
          {0.25: -0.4, 0.5: -0.5, 1.0: 0.0, 2.0: 0.3, 4.0: 48.7},
          {256: 158.0, 1000: 326.0},
          {0.25: -0.4, 1.0: 0.0, 4.0: 65.2}),
-        ("Bars & stripes, heavy hex ($C=17$)", 17, purple,    "v",
+        ("Bars & stripes, heavy hex ($\\lceil C\\rceil=17$)", 17, purple,    "v",
          {0.25: 0.0, 0.5: 0.0, 1.0: 0.0, 2.0: 0.1, 4.0: 0.4},
          {256: 26.7, 1000: 58.1},
          {0.25: 0.0, 1.0: 0.0, 4.0: 2.0}),
@@ -805,8 +817,8 @@ def make_equal_compute() -> None:
 
     for ax in (axR, axS):
         ax.axhspan(-15, 0.0, color="#edf7f2", zorder=0)
-        ax.axhline(0.0, color="0.45", ls="--", lw=0.8, zorder=1)
-        ax.axvline(1.0, color="0.72", ls=":", lw=0.8, zorder=1)
+        ax.axhline(0.0, color="0.40", ls="--", lw=0.8, zorder=1)
+        ax.axvline(1.0, color="0.55", ls=":", lw=0.8, zorder=1)
         ax.grid(axis="y", color="0.90", lw=0.5, zorder=0)
 
     handles = []
@@ -827,25 +839,28 @@ def make_equal_compute() -> None:
 
     axR.set_xscale("log", base=2)
     axR.set_xlim(0.20, 80)
-    axR.set_xticks([0.25, 0.5, 1, 2, 4, 16, 64], [r"$\frac{1}{4}$", r"$\frac{1}{2}$", "1", "2", "4", "16", "64"])
+    axR.set_xticks([0.25, 0.5, 1, 2, 4, 16, 64], ["1/4", "1/2", "1", "2", "4", "16", "64"])
     axR.xaxis.set_minor_locator(mpl.ticker.NullLocator())
-    axR.set_xlabel(r"Observable count $R / \lceil C \rceil$")
+    axR.tick_params(labelsize=8)
+    axR.set_xlabel(r"Nominal observable count $R / \lceil C \rceil$")
     axR.set_title(r"(a) Varying observables $R$ (open: fixed $R=256, 1000$)")
-    axR.text(68, -7.2, "better than guideline", fontsize=6.9, color="#1f6b4b", style="italic", ha="right", va="center")
+    axR.text(68, -7.2, "better than guideline", fontsize=7.8, color="#1f6b4b", style="italic", ha="right", va="center")
 
     axS.set_xscale("log", base=2)
     axS.set_xlim(0.18, 5.5)
-    axS.set_xticks([0.25, 1, 4], [r"$\frac{1}{4}$", "1", "4"])
+    axS.set_xticks([0.25, 1, 4], ["1/4", "1", "4"])
     axS.xaxis.set_minor_locator(mpl.ticker.NullLocator())
+    axS.tick_params(labelsize=8)
     axS.set_xlabel(r"Reference samples $S / N$")
     axS.set_title(r"(b) Varying samples $S$")
 
     axR.set_yscale("symlog", linthresh=10.0, linscale=0.65)
     axR.set_ylim(-14, 7500)
-    axR.set_yticks([-10, -5, 0, 5, 10, 100, 1000], ["-10", "-5", "0", "+5", "+10", "+100", "+1,000"])
+    axR.set_yticks([-10, 0, 10, 100, 1000], ["-10", "0", "+10", "+100", "+1000"])
+    axR.set_yticks([-5, 5], minor=True)
     axR.set_ylabel(r"Change in final $\mathrm{MMD}^2$ [%]")
 
-    fig.legend(handles=handles, loc="outside lower center", ncol=3, columnspacing=1.3, handletextpad=0.45, fontsize=7.2)
+    fig.legend(handles=handles, loc="outside lower center", ncol=3, columnspacing=1.2, handletextpad=0.45, fontsize=8.0)
     _save(fig, "equal_compute")
 
 

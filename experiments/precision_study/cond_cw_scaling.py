@@ -190,7 +190,7 @@ def eval_truth_mmd(theta, G_f32, betas, n, eval_masks_by_b, eval_S=4096):
     def moments_chunk(z_f32, a_f32, beta_angle):
         C = 1.0 - 2.0 * jnp.mod(z_f32 @ G_f32.T, 2.0)
         F = jnp.mod(a_f32 @ G_f32.T, 2.0)
-        phases = C @ (2.0 * F * th_f32[None, :]).T
+        phases = C @ (-2.0 * F * th_f32[None, :]).T
         enc = ParityEncoder(jnp.asarray([beta_angle]), n, 1.0)
         ratios = enc.amplitude_ratios(z_f32[None, :, :], a_f32)[0]
         v = (jnp.real(ratios) * jnp.cos(phases) - jnp.imag(ratios) * jnp.sin(phases)).astype(jnp.float64)
@@ -233,7 +233,7 @@ def eval_m2_dense(theta, G_f32, n, banks=5, n_pairs=256, n_samples=4096):
     def mean_pair_corr(z_f32, a_f32, beta_angle):
         C = 1.0 - 2.0 * jnp.mod(z_f32 @ G_f32.T, 2.0)
         F = jnp.mod(a_f32 @ G_f32.T, 2.0)
-        phases = C @ (2.0 * F * th_f32[None, :]).T
+        phases = C @ (-2.0 * F * th_f32[None, :]).T
         enc = ParityEncoder(jnp.asarray([beta_angle]), n, 1.0)
         ratios = enc.amplitude_ratios(z_f32[None, :, :], a_f32)[0]
         v = (jnp.real(ratios) * jnp.cos(phases) - jnp.imag(ratios) * jnp.sin(phases)).astype(jnp.float64)

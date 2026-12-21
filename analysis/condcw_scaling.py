@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-RESULTS = Path(__file__).resolve().parents[1] / "results/condcw_scaling"
+RESULTS = Path(__file__).resolve().parents[1] / "results/condcw_scaling_corrected"
 ARMS = (
     "published-fp32",
     "published-bf16",
@@ -37,13 +37,13 @@ def main():
             objs = np.array([r["objective"] for r in rows])
             mmds = np.array([r["mmd_dev_mean"] for r in rows])
             m2a = np.array([r["m2_away_max"] for r in rows])
-            pairs = rows[0]["total_pairs"]
-            pub_pairs = pub_by_seed[rows[0]["seed"]]["total_pairs"] if rows[0]["seed"] in pub_by_seed else pairs
+            pairs = np.mean([r["total_pairs"] for r in rows])
+            pub_pairs = np.mean([r["total_pairs"] for r in pub_by_seed.values()])
             ratio = pub_pairs / pairs
             paired_pct = ""
             if arm != "published-fp32" and all(r["seed"] in pub_by_seed for r in rows):
                 chg = 100.0 * np.array([r["objective"] / pub_by_seed[r["seed"]]["objective"] - 1.0 for r in rows])
-                paired_pct = f"  delta={chg.mean():+.2f}%"
+                paired_pct = f"  mean delta={chg.mean():+.2f}%  median delta={np.median(chg):+.2f}%"
             print(
                 f"  {arm:18s} (k={len(rows)}) obj={objs.mean():.5f}({objs.std(ddof=1) if len(objs)>1 else 0:.5f})"
                 f"  mmd={mmds.mean():.5f}  m2_away={m2a.mean():.4f}  pairs={ratio:5.1f}x less{paired_pct}"

@@ -63,13 +63,17 @@ and additional diagnostics to `figures/out/`. The directory names in the archive
 | Fig. 5 | `counts.pdf`, `analysis/counts.py` | `results/exact_reference/`, `results/cosine/fig3*/`, `results/observables/` |
 | Fig. 6 | `formats_results.pdf`, `analysis/decay_formats.py` | `results/cosine/fig4*/`, `results/cosine/fig6_t/` |
 | Fig. 7 | `time_to_loss.pdf` | [Native GPU timing measurements](results/gpu_time_to_loss/) |
-| Fig. 8 | `conditional_scaling.pdf`, `analysis/condcw_scaling.py` | [Conditional Curie–Weiss runs](results/condcw_scaling/) |
+| Fig. 8 | `conditional_scaling.pdf`, `analysis/condcw_scaling.py` | [Conditional Curie–Weiss runs](results/condcw_scaling_corrected/) |
 | Fig. 9 | `equal_compute.pdf`, `analysis/counts.py` | `results/cosine/table3/` and `table3_followup/` |
 | Appendix A.1 | `analysis/ranks.py` | [Sampling ranks and settings](runs/exact-denominator/README.md) |
 | Appendix A.2 | `analysis/refresh.py` | [Observable refresh scores](results/observables/refresh/) |
 | Appendix A.3 and Sec. V.D | `analysis/decay_formats.py`, `experiments/precision_study/nsweep_score.py` | [Cosine runs](results/cosine/) and [teacher sweeps](results/formats_datasize/) |
 | Table I | `analysis/proportional.py`, `analysis/ising.py` | [Full-test scores and distance counts](results/released/README.md) |
 | Table II | `analysis/kurkin.py`, `analysis/additional.py` | `results/spectral/clock_by_seed.csv`, `results/kurkin/`, `results/tolotti/` |
+
+Figure 8 uses the corrected validation scores. The [checkpoint notes](experiments/condcw_scaling_recovered/README.md)
+explain the phase correction and how to reproduce it from the saved parameters.
+The original scores under `results/condcw_scaling/` are retained for provenance.
 
 Figure 5 averages the three most recent readouts within a run at each checkpoint before computing
 gaps. Figure 9 compares final readouts at the same total sample–observable budget.

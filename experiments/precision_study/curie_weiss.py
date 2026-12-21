@@ -23,17 +23,17 @@ def sample(n: int, beta: float, size: int, rng: np.random.Generator) -> np.ndarr
     return (ranks < ones[:, None]).astype(np.float64)
 
 
-def moments(n: int, beta: float) -> np.ndarray:
-    """t[k] = E[(-1)^(a.x)] for any mask a of weight k, k = 0..n.
+def moments(n: int, beta: float, max_weight: int | None = None) -> np.ndarray:
+    """t[k] = E[(-1)^(a.x)] for masks of weight k through max_weight (default n).
 
     Given u ones, the k qubits of a hold j ones with hypergeometric probability C(u, j) C(n - u, k - j) / C(n, k), and
     the parity is (-1)^j.
     """
     log_pu = _log_weights(n, beta)
     lg = lambda a: gammaln(np.asarray(a, dtype=np.float64) + 1)  # noqa: E731
-    t = np.empty(n + 1)
+    t = np.empty((n if max_weight is None else max_weight) + 1)
     u = np.arange(n + 1)[:, None]
-    for k in range(n + 1):
+    for k in range(len(t)):
         j = np.arange(k + 1)[None, :]
         valid = (j <= u) & (k - j <= n - u)
         log_h = np.where(valid, lg(u) - lg(j) - lg(np.maximum(u - j, 0)) + lg(n - u) - lg(np.maximum(k - j, 0))

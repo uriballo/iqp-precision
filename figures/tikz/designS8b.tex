@@ -1,6 +1,7 @@
 \input{preamble}
 \input{designP_icons}
 \tikzset{
+  flow/.style={-{Latex[length=1.9mm,width=1.45mm]},line width=.6pt,draw=black,rounded corners=4pt},
   pics/die5/.style={code={
     \begin{scope}[rotate=12]
     \draw[line width=.9pt,draw=#1,fill=white,rounded corners=2pt] (-.3,-.3) rectangle (.3,.3);
@@ -22,32 +23,32 @@
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ===== left: the IQP circuit =====
-\begin{scope}[shift={(0.35,4.8)},gate/.style={draw=ink,fill=white,line width=.55pt,minimum size=4.4mm,inner sep=0pt,font=\fontsize{7}{7}\selectfont}]
+\begin{scope}[shift={(0.35,4.8)},gate/.style={draw=black,fill=white,line width=.55pt,minimum size=4.4mm,inner sep=0pt,font=\fontsize{7.5}{7.5}\selectfont}]
 \foreach \q in {1,...,4} {
-  \node[font=\fontsize{7.5}{7.5}\selectfont,anchor=east] at (0,-0.48*\q) {$|0\rangle$};
-  \draw[line width=.55pt,draw=ink!70] (0.03,-0.48*\q) -- (3.0,-0.48*\q);
+  \node[font=\fontsize{8}{8}\selectfont,anchor=east] at (0,-0.48*\q) {$|0\rangle$};
+  \draw[line width=.55pt,draw=black] (0.03,-0.48*\q) -- (3.0,-0.48*\q);
   \node[gate] at (0.42,-0.48*\q) {$H$};
   \node[gate] at (2.22,-0.48*\q) {$H$};
-  \node[draw=ink,fill=white,line width=.55pt,minimum width=4.6mm,minimum height=3.8mm,inner sep=0pt] (m\q) at (2.75,-0.48*\q) {};
+  \node[draw=black,fill=white,line width=.55pt,minimum width=4.6mm,minimum height=3.8mm,inner sep=0pt] (m\q) at (2.75,-0.48*\q) {};
   \draw[ink,line width=.45pt] ([xshift=-1.5mm,yshift=-1mm]m\q.center) arc (180:0:1.5mm);
   \draw[ink,line width=.45pt] ([yshift=-1mm]m\q.center) -- ++(55:2mm);}
-\node[draw=ink,fill=ink!6,line width=.65pt,rounded corners=2pt,minimum width=1.05cm,minimum height=1.95cm,font=\fontsize{9}{11}\selectfont] at (1.32,-1.2) {$D(\boldsymbol\theta)$};
+\node[draw=black,fill=ink!6,line width=.65pt,rounded corners=2pt,minimum width=1.05cm,minimum height=1.95cm,font=\fontsize{9}{11}\selectfont] at (1.32,-1.2) {$D(\boldsymbol\theta)$};
 \end{scope}
 \node[lab] at (1.67,2.3) {IQP circuit};
 % ===== Monte Carlo samples of the circuit =====
 \draw[flow] (3.5,3.6) -- (4.3,3.6);
 \pic at (4.75,3.6) {die5=cSam};
 \pic at (5.3,4.0) {bits={cSam}{.2}{{1,1,0,1,0,0},{0,1,0,0,1,1},{1,0,1,1,0,1},{0,0,1,0,1,0}}};
-\node[lab,text=cSam!85!ink,align=center,anchor=north] (labS) at (5.45,3.0) {$N$ reference samples};
-% ===== centre: the MMD, computed in 16 bits =====
-\node[draw=ink,line width=1pt,fill=white,rounded corners=4pt,minimum width=2.1cm,minimum height=1.0cm,font=\fontsize{13}{15}\selectfont] (mmd) at (8.6,3.6) {MMD$^2$};
+\node[lab,text=cSam!85!ink,align=center,anchor=north] (labS) at (5.45,3.0) {$S=N$ reference samples};
+% ===== centre: the MMD loss =====
+\node[draw=black,line width=.75pt,fill=white,rounded corners=4pt,minimum width=2.1cm,minimum height=0.92cm,font=\fontsize{13}{15}\selectfont] (mmd) at (8.6,3.6) {MMD$^2$};
 \draw[flow] (6.6,3.6) -- (mmd.west);
 % ===== Monte Carlo samples of the kernel =====
 \draw[flow] (10.6,3.6) -- (mmd.east);
-\foreach \r/\y in {{Z,I,Z,Z}/3.77,{I,Z,I,Z}/3.43} \foreach \t [count=\j] in \r
-  \node[draw=cMask,line width=.7pt,fill=cMask!14,rounded corners=1pt,minimum size=2.7mm,inner sep=0pt,text=cMask,font=\fontsize{7}{7}\selectfont\bfseries] at (10.55+.32*\j,\y) {\t};
+\foreach \r/\y in {{Z,I,Z,Z}/3.78,{I,Z,I,Z}/3.42} \foreach \t [count=\j] in \r
+  \node[draw=cMask,line width=.7pt,fill=cMask!14,rounded corners=1pt,minimum size=2.9mm,inner sep=0pt,text=cMask!85!black,font=\fontsize{7.5}{7.5}\selectfont] at (10.52+.33*\j,\y) {\t};
 \pic at (12.45,3.6) {die5=cMask};
-\node[lab,text=cMask!80!ink,align=center,anchor=north] (labR) at (11.75,3.0) {$C$ observables};
+\node[lab,text=cMask!80!ink,align=center,anchor=north] (labR) at (11.75,3.0) {$R=C$ observables};
 \draw[flow] (13.62,3.6) -- (12.9,3.6);
 % ===== right: smooth wire-free surface with sparse ribs (every 4th line drawn) =====
 \begin{scope}[shift={(15.08,3.26)}]
@@ -91,19 +92,19 @@
       \fi
     }
   }
-  \node[font=\fontsize{6.5}{7.5}\selectfont,text=ink!75,align=center,anchor=north] at (0,-0.58) {weights over\\Pauli-$Z$ observables};
 \end{scope}
-\node[lab,text=cMask] at (15.08,1.76) {kernel};
+\node[lab,text=cMask!85!black] at (15.08,2.3) {kernel};
+\node[font=\fontsize{8}{9}\selectfont,text=black!75,align=center,anchor=north] at (15.08,2.04) {weights over\\Pauli-$Z$ observables};
 % ===== bottom: the data set both sample counts =====
-\pic at (8.0,1.5) {bits={cData}{.2}{{1,0,1,1,0,0},{0,1,1,0,1,0},{1,1,0,0,1,1},{0,0,1,0,1,1},{1,0,0,1,0,1},{0,1,0,1,1,0}}};
-\node[lab,text=cData] at (8.6,0.05) {training data};
+\pic at (8.0,1.85) {bits={cData}{.2}{{1,0,1,1,0,0},{0,1,1,0,1,0},{1,1,0,0,1,1},{0,0,1,0,1,1},{1,0,0,1,0,1},{0,1,0,1,1,0}}};
+\node[lab,text=black] at (8.6,0.40) {training data};
 \begin{scope}[rounded corners=9pt]
-\draw[flow,draw=cData!60] (7.85,0.9) -| (labS.south);
-\draw[flow,draw=cData!60] (9.35,0.9) -| (labR.south);
-\draw[flow,draw=cData!60] (8.6,2.25) -- (mmd.south) node[midway,right=1pt,lab,text=cData] {targets};
+\draw[flow] (7.85,1.27) -| (labS.south);
+\draw[flow] (9.35,1.27) -| (labR.south);
+\draw[flow] (8.6,2.00) -- (mmd.south) node[midway,right=2pt,lab,text=black] {targets};
 \end{scope}
 % ===== training loop =====
-\draw[flow,draw=ink!45] (mmd.north) -- (8.6,5.5) -- (1.67,5.5) -- (1.67,4.62);
-\node[lab,text=cBits!85!ink,anchor=south] at (5.1,5.5) {mixed precision, decaying step size};
+\draw[flow] (mmd.north) -- (8.6,5.4) -- (1.67,5.4) -- (1.67,4.62);
+\node[lab,text=cBits!85!black,anchor=south] at (5.1,5.4) {mixed precision $\cdot$ cosine decay};
 \end{tikzpicture}
 \end{document}

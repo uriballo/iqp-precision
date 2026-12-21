@@ -1,4 +1,4 @@
-\documentclass[tikz,border=2mm]{standalone}
+\documentclass[tikz,border=0.5mm]{standalone}
 \usepackage{amsmath,bm}
 \usepackage{lmodern}
 \renewcommand{\familydefault}{\sfdefault}
@@ -9,24 +9,24 @@
 % Fig. 2: one training step as a computational graph. Boxes are tensors with their shapes; dashed arrows are the
 % operations whose number format we set (the format colour of Fig. 1); the reference samples and observables enter as the
 % two Monte Carlo draws. Forward pass on top, backward below.
-\definecolor{ink}{HTML}{3D4852}
+\definecolor{ink}{HTML}{000000}
 \definecolor{cBits}{HTML}{D55E00}
 \colorlet{params}{cBits}\colorlet{sums}{cBits}\colorlet{cosines}{cBits}\colorlet{ratios}{cBits}\colorlet{stats}{cBits}
 \definecolor{cSam}{HTML}{0072B2}
 \definecolor{cMask}{HTML}{009E73}
 \tikzset{
   every node/.style={font=\fontsize{9}{10.5}\selectfont,text=ink},
-  tensor/.style={draw=ink!55,fill=white,rounded corners=2pt,line width=.6pt,
+  tensor/.style={draw=black,fill=white,rounded corners=2pt,line width=.6pt,
     inner sep=2.5pt,align=center,minimum height=8mm},
-  exact/.style={tensor,fill=ink!7},
-  gemm/.style={circle,draw=ink!55,line width=.8pt,fill=white,inner sep=1pt,
+  exact/.style={tensor,fill=black!6},
+  gemm/.style={circle,draw=black,line width=.8pt,fill=white,inner sep=1pt,
     minimum size=6mm,font=\fontsize{9}{9}\selectfont},
-  op/.style={-{Latex[length=1.8mm]},line width=1.5pt},
-  oplabel/.style={font=\fontsize{8.5}{10}\selectfont\bfseries,align=center},
-  tech/.style={font=\fontsize{8}{9}\selectfont,text=ink!85,align=center},
-  dims/.style={font=\fontsize{8}{9}\selectfont,text=ink!80},
+  op/.style={-{Latex[length=1.8mm]},draw=black,line width=.6pt},
+  oplabel/.style={font=\fontsize{8.5}{10}\selectfont,align=center},
+  tech/.style={font=\fontsize{8}{9}\selectfont,text=black,align=center},
+  dims/.style={font=\fontsize{8}{9}\selectfont,text=black!65},
   lane/.style={rounded corners=4pt,fill=#1,draw=none},
-  lanetitle/.style={font=\fontsize{8.5}{10}\selectfont\itshape,text=ink!90,anchor=north west},
+  lanetitle/.style={font=\fontsize{8.5}{10}\selectfont\itshape,text=black!65,anchor=north west},
 }
 
 \begin{document}
@@ -37,48 +37,49 @@
 \node[dims,below=2pt of chi] {$S\times m$};
 \node[exact] (theta) at (0,-1.0) {parameters\\$\bm\theta$};
 \node[dims,below=2pt of theta] {$m$};
-\node[tensor,right=5mm of theta] (flips) {flips\\$-2\theta_j$ or 0};
+\node[tensor,right=4mm of theta] (flips) {flips\\$-2\theta_j$ or 0};
 \node[dims,below=2pt of flips] {$m\times R$};
-\node[gemm] (mm) at (3.95,0) {$\times$};
-\node[tech,above=1pt of mm] {matrix product};
-\node[tensor,right=25mm of mm] (phase) {phases\\$\Delta_a f(z_i)$};
+\node[gemm] (mm) at (3.55,0) {$\times$};
+\node[tech,above=5pt of mm,xshift=-2.5mm] {matrix product};
+\node[tensor,right=21mm of mm] (phase) {phases\\$\Delta_a f(z_i)$};
 \node[dims,below=2pt of phase] {$S\times R$};
-\node[tensor,right=15mm of phase] (values) {$\cos\Delta_a f$,\\$\sin\Delta_a f$};
+\node[tensor,right=12.5mm of phase] (values) {$\cos\Delta_a f$,\\$\sin\Delta_a f$};
 \node[dims,below=2pt of values] {$S\times R$};
 \node[tensor,right=12mm of values] (ratio) {values\\$v_a(z_i)$};
 \node[dims,below=2pt of ratio] {$S\times R$};
-\node[tensor,right=17mm of ratio] (moments) {means\\$\hat\mu_a$, $\overline{v_a^2}$};
+\node[tensor,right=15mm of ratio] (moments) {means\\$\hat\mu_a$, $\overline{v_a^2}$};
 \node[dims,below=2pt of moments] {$R$};
-\node[tensor,right=8mm of moments] (loss) {$\mathrm{MMD}^2$};
+\node[tensor,right=7.5mm of moments] (loss) {$\mathrm{MMD}^2$};
 
-\draw[op,draw=ink!45,line width=.8pt] (theta) -- (flips);
+\draw[op] (theta) -- (flips);
 % the two operands enter the product symmetrically, from the upper and the lower left
-\draw[op,draw=ink!45,line width=.8pt] (chi.east) -- (mm);
-\draw[op,draw=ink!70,dashed,line width=.9pt] (flips) --
-  node[oplabel,text=ink,below right=1pt and 2pt,pos=.5,align=left] {forward input} (mm);
-\draw[op,draw=ink!70,dashed,line width=.9pt] (mm) -- node[oplabel,text=ink,above,align=center,pos=.55] {phase\\differences} (phase);
-\draw[op,draw=ink!70,dashed,line width=.9pt] (phase) -- node[oplabel,text=ink,above] {cosines} (values);
-\draw[op,draw=ink!70,dashed,line width=.9pt] (values) -- node[oplabel,text=ink,above] {ratios} (ratio);
-\draw[op,draw=ink!70,dashed,line width=.9pt] (ratio) -- node[oplabel,text=ink,above] {statistics} (moments);
-\draw[op,draw=ink!45,line width=.8pt] (moments) -- (loss);
+\draw[op] (chi.east) -- (mm);
+\draw[op,dashed] (flips) --
+  node[oplabel,text=ink,below right=2pt and 0pt,pos=.42,align=left] {forward input} (mm);
+\draw[op,dashed] (mm) -- node[oplabel,text=ink,above,align=center,pos=.56] {phase\\differences} (phase);
+\draw[op,dashed] (phase) -- node[oplabel,text=ink,above] {cosines} (values);
+\draw[op,dashed] (values) -- node[oplabel,text=ink,above] {ratios} (ratio);
+\draw[op,dashed] (ratio) -- node[oplabel,text=ink,above] {statistics} (moments);
+\draw[op] (moments) -- (loss);
 \node[tech,above=6mm of loss] (targets) {targets $t_a$};
-\draw[op,draw=ink!45,line width=.8pt] (targets) -- (loss);
+\draw[op] (targets) -- (loss);
 
 % Backward pass and update, in their own lane.
-\coordinate (backy) at (0,-2.55);
-\draw[-{Latex[length=1.8mm]},draw=ink!70,dashed,line width=.9pt]
+\coordinate (backy) at (0,-2.60);
+\draw[op,dashed]
   (loss.south) -- (loss.south |- backy) -- (theta.south |- backy)
-  -- ([yshift=-5.5mm]theta.south);
-\node[oplabel,text=ink,above left=0pt and 3mm] at (loss.south |- backy) {backward input};
-
+  -- ([yshift=-6.2mm]theta.south);
+\node[oplabel,text=ink,above left=1pt and 3mm] at (loss.south |- backy) {backward input};
+\node[oplabel,above=1pt,inner sep=1pt] at ($(theta.south |- backy)!.53!(loss.south |- backy)$)
+  {$(S\times m)^\top (S\times R)\rightarrow(m\times R)$};
 
 % Lanes.
 \begin{scope}[on background layer]
-  \node[lane=cSam!3,fit=(chi)(theta)(loss)(flips),inner xsep=3mm,inner ysep=7mm,yshift=1mm] (fwd) {};
-  \node[lane=cBits!7,fit={(fwd.west |- 0,-2.85) (fwd.east |- 0,-2.15)},inner sep=0pt] (bwd) {};
+  \node[lane=cSam!5,fit=(chi)(theta)(loss)(flips),inner xsep=3mm,inner ysep=7mm,yshift=1mm] (fwd) {};
+  \node[lane=cBits!7,fit={(fwd.west |- 0,-2.95) (fwd.east |- 0,-2.10)},inner sep=0pt] (bwd) {};
 \end{scope}
 \node[lanetitle] at (fwd.north west) {forward pass};
-\node[lanetitle,anchor=south west] at ($(theta.south |- backy)+(2mm,0)$) {backward pass and update};
+\node[lanetitle,anchor=south west] at ($(theta.south |- backy)+(2mm,1pt)$) {backward pass and update};
 
 \end{tikzpicture}
 \end{document}
